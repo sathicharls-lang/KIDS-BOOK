@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>குட்டிப் பள்ளிக்கூடம் உலகம் — தமிழ் • English • සිංහල</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-ta: 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+            --font-en: 'Fredoka', system-ui, sans-serif;
+            --font-si: 'Noto Sans Sinhala', system-ui, sans-serif;
+
+            /* Strict 1-2-3-4 Language & Section Color Tokens */
+            --c-ta: #f97316;   --c-ta-d: #c2410c;   --c-ta-bg: #fff7ed;
+            --c-en: #2563eb;   --c-en-d: #1d4ed8;   --c-en-bg: #eff6ff;
+            --c-si: #059669;   --c-si-d: #047857;   --c-si-bg: #ecfdf5;
+            --c-ma: #7c3aed;   --c-ma-d: #5b21b6;   --c-ma-bg: #f5f3ff;
+
+            --bg: linear-gradient(155deg, #fff7ed 0%, #eff6ff 38%, #ecfdf5 72%, #f5f3ff 100%);
+            --card: rgba(255, 255, 255, 0.96);
+            --text: #1e293b;
+            --muted: #64748b;
+            --radius: 22px;
+            --shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.13);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; padding: 0 0 92px 0;
+            font-family: var(--font-ta);
+            background: var(--bg); background-attachment: fixed;
+            color: var(--text); min-height: 100vh; overflow-x: hidden; user-select: none;
+        }
+        .font-en { font-family: var(--font-en); }
+        .font-si { font-family: var(--font-si); }
+        button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+        input { font-family: inherit; }
+        .hidden { display: none !important; }
+        .center { text-align: center; }
+        .flex-c { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+
+        #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+
+        /* Sticky Header */
+        header {
+            position: sticky; top: 0; z-index: 70;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+            border-bottom: 4px solid #fed7aa; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .hdr-wrap { max-width: 1120px; margin: 0 auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 7px; }
+        .hdr-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+        .brand-badge {
+            width: 44px; height: 44px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--c-ta), #ea580c);
+            border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.45rem; box-shadow: 0 4px 0 var(--c-ta-d); flex-shrink: 0;
+        }
+        .brand h1 { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--c-ta-d); line-height: 1.15; }
+        .brand-sub { display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
+        .lang-dot { font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; color: #fff; }
+        .ld-ta { background: var(--c-ta); }
+        .ld-en { background: var(--c-en); font-family: var(--font-en); }
+        .ld-si { background: var(--c-si); font-family: var(--font-si); }
+
+        .stats-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .stat-pill {
+            display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+            border-radius: 999px; font-weight: 800; font-size: 0.82rem; font-family: var(--font-en);
+            border: 2px solid; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+        }
+        .stat-star { border-color: #f59e0b; color: #b45309; background: #fef3c7; }
+        .stat-coin { border-color: #eab308; color: #854d0e; background: #fef9c3; }
+        .goal-btn {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+            border-radius: 999px; font-weight: 800; font-size: 0.78rem;
+            background: #ecfdf5; border: 2px solid #10b981; color: #047857;
+            box-shadow: 0 3px 0 rgba(16,185,129,0.22);
+        }
+        .goal-btn.ready { background: linear-gradient(135deg,#f97316,#ec4899); color: #fff; border-color: #be185d; animation: pulseGlow 1.3s infinite; }
+        @keyframes pulseGlow { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+
+        /* Dual Profile Switcher */
+        .prof-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 520px; width: 100%; }
+        .prof-btn {
+            display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 14px;
+            min-height: 48px; font-weight: 800; text-align: left;
+            border: 2px solid #e2e8f0; background: #fff; color: #475569; box-shadow: 0 3px 0 rgba(0,0,0,0.09);
+        }
+        .prof-btn.act4 { background: linear-gradient(135deg,#fb923c,#f97316); border-color: #c2410c; color: #fff; }
+        .prof-btn.act6 { background: linear-gradient(135deg,#3b82f6,#2563eb); border-color: #1e40af; color: #fff; }
+        .prof-av { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; flex-shrink: 0; background: #f1f5f9; }
+
+        /* Tactile 3D Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 46px; padding: 8px 14px; border-radius: 16px; font-weight: 800; font-size: 0.88rem;
+            transition: transform 0.1s ease, box-shadow 0.1s ease; box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+        }
+        .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-xs { min-height: 36px; padding: 4px 10px; font-size: 0.76rem; border-radius: 11px; }
+        .btn-sm { min-height: 42px; padding: 6px 12px; font-size: 0.82rem; border-radius: 13px; }
+        .btn-lg { min-height: 54px; padding: 12px 20px; font-size: 1.04rem; border-radius: 18px; }
+        .btn-ta { background: var(--c-ta); color: #fff; box-shadow: 0 4px 0 var(--c-ta-d); }
+        .btn-en { background: var(--c-en); color: #fff; box-shadow: 0 4px 0 var(--c-en-d); }
+        .btn-si { background: var(--c-si); color: #fff; box-shadow: 0 4px 0 var(--c-si-d); }
+        .btn-ma { background: var(--c-ma); color: #fff; box-shadow: 0 4px 0 var(--c-ma-d); }
+        .btn-rose { background: #f43f5e; color: #fff; box-shadow: 0 4px 0 #be123c; }
+        .btn-pink { background: #ec4899; color: #fff; box-shadow: 0 4px 0 #be185d; }
+        .btn-amber { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; box-shadow: 0 4px 0 #d97706; }
+        .btn-sky { background: #e0f2fe; color: #0369a1; border: 2px solid #38bdf8; box-shadow: 0 4px 0 #0284c7; }
+        .btn-emerald { background: #d1fae5; color: #047857; border: 2px solid #34d399; box-shadow: 0 4px 0 #059669; }
+        .btn-slate { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; box-shadow: 0 4px 0 #94a3b8; }
+
+        /* Main Container & Cards */
+        main { max-width: 1120px; margin: 0 auto; padding: 14px; }
+        .card { background: var(--card); border-radius: var(--radius); border: 3px solid #fff; box-shadow: var(--shadow); padding: 16px; }
+
+        /* Real Photo Frames & Shimmer Skeleton */
+        .photo-frame {
+            position: relative; background: #fff; padding: 5px; border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.12); border: 2px solid #f1f5f9;
+            overflow: hidden; display: inline-block; width: 100%;
+        }
+        .photo-box {
+            position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 13px;
+            overflow: hidden; background: linear-gradient(90deg,#e2e8f0 25%,#f8fafc 50%,#e2e8f0 75%);
+            background-size: 200% 100%; animation: shimmer 1.4s infinite;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .photo-box.loaded { animation: none; background: #f1f5f9; }
+        .photo-box.square { aspect-ratio: 1 / 1; }
+        .photo-box.wide { aspect-ratio: 16 / 9; }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.3s ease; }
+        .photo-box.loaded img { opacity: 1; }
+        .photo-fallback {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding: 8px; text-align: center;
+            background: linear-gradient(135deg,#ffedd5,#dbeafe); color: #1e3a8a; font-weight: 800; font-size: 0.8rem;
+        }
+        .zoom-pill {
+            position: absolute; top: 8px; right: 8px; z-index: 4;
+            width: 34px; height: 34px; border-radius: 50%; background: rgba(15,23,42,0.66);
+            color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.92rem;
+            backdrop-filter: blur(4px);
+        }
+        @keyframes shimmer { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+
+        /* 5-Tab Bottom Navigation */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
+            border-top: 3px solid #e2e8f0; box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            display: flex; justify-content: center; padding: 6px 4px;
+        }
+        .bottom-nav-inner { max-width: 760px; width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+        .nav-tab {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 6px 2px; border-radius: 14px; background: transparent; color: #64748b;
+            font-weight: 800; font-size: 0.68rem; gap: 2px; min-height: 54px;
+        }
+        .nav-tab span.ico { font-size: 1.32rem; line-height: 1; }
+        .nav-tab.active { background: #fff7ed; color: var(--c-ta-d); border: 2px solid #fed7aa; }
+
+        /* Mascot Banner */
+        .mascot-banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 14px; background: linear-gradient(135deg,rgba(255,255,255,0.96),rgba(255,247,237,0.92)); }
+        .mascot-thumb { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; border: 3px solid var(--c-ta); flex-shrink: 0; cursor: pointer; }
+        .mascot-bubble { flex: 1; background: #fff; border: 2px solid #fed7aa; border-radius: 16px; padding: 10px 14px; font-weight: 800; font-size: 0.88rem; }
+
+        /* Home Language Shelves (1. தமிழ், 2. ஆங்கிலம், 3. சிங்களம், 4. கணிதம் & இசை) */
+        .lang-shelf { margin-bottom: 16px; border-radius: 22px; padding: 14px; border: 3px solid #fff; box-shadow: var(--shadow); }
+        .shelf-ta { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fdba74; }
+        .shelf-en { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd; }
+        .shelf-si { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #6ee7b7; }
+        .shelf-ma { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-color: #c4b5fd; }
+        .shelf-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .shelf-title { display: flex; align-items: center; gap: 8px; font-size: 1.06rem; font-weight: 800; margin: 0; }
+        .step-badge { width: 28px; height: 28px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 0.9rem; font-weight: 800; }
+
+        .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; }
+        .game-tile {
+            display: flex; align-items: center; gap: 12px; padding: 13px; border-radius: 18px;
+            color: #fff; text-align: left; box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+        }
+        .game-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.18); }
+        .tile-ico { width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; background: rgba(255,255,255,0.24); display: flex; align-items: center; justify-content: center; font-size: 1.55rem; font-weight: 800; }
+        .game-tile h3 { margin: 0; font-size: 0.92rem; font-weight: 800; }
+        .game-tile p { margin: 2px 0 0 0; font-size: 0.72rem; opacity: 0.94; font-weight: 600; }
+        .gt-ta { background: linear-gradient(135deg,#f97316,#ea580c); }
+        .gt-en { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+        .gt-si { background: linear-gradient(135deg,#10b981,#059669); }
+        .gt-ma { background: linear-gradient(135deg,#8b5cf6,#7c3aed); }
+
+        /* 12-Step Winding Adventure Path */
+        .path-container { max-width: 600px; margin: 0 auto; padding: 12px 4px; display: flex; flex-direction: column; gap: 14px; }
+        .path-zone-hdr { text-align: center; font-weight: 800; font-size: 0.92rem; padding: 6px 14px; border-radius: 999px; color: #fff; display: inline-block; margin: 6px auto 2px auto; }
+        .path-node-wrap { display: flex; align-items: center; gap: 14px; width: 100%; }
+        .path-node {
+            width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 1.7rem; color: #fff; border: 4px solid #fff;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 10px 18px rgba(0,0,0,0.12);
+        }
+        .path-node.current { animation: bounceNode 1.6s infinite; border-color: #fef08a; }
+        @keyframes bounceNode { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+        .path-info { background: #fff; border: 2px solid #e2e8f0; border-radius: 18px; padding: 10px 14px; flex: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .path-info h4 { margin: 0; font-size: 0.92rem; font-weight: 800; }
+        .path-info p { margin: 2px 0 0 0; font-size: 0.74rem; color: #64748b; font-weight: 700; }
+
+        /* Activity Nav & Grids */
+        .act-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding: 10px 14px; }
+        .act-nav h2 { margin: 0; font-size: 1rem; font-weight: 800; text-align: center; flex: 1; }
+        .round-pill { background: #fef3c7; border: 2px solid #f59e0b; color: #b45309; padding: 5px 11px; border-radius: 12px; font-weight: 800; font-family: var(--font-en); font-size: 0.84rem; }
+        .mode-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 12px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .abc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 7px; }
+
+        /* Story Words */
+        .story-word {
+            display: inline-block; padding: 4px 8px; margin: 3px; border-radius: 10px;
+            font-size: 1.18rem; font-weight: 800; background: #f8fafc; color: #1e293b;
+            border: 2px solid #e2e8f0; cursor: pointer; transition: transform 0.15s, background 0.15s;
+        }
+        .story-word.speaking { background: #fef08a; border-color: #eab308; color: #854d0e; transform: scale(1.08); }
+
+        /* Bubble Pop & Canvas */
+        .bubble-wrap { position: relative; width: 100%; height: 340px; border-radius: 20px; background: linear-gradient(180deg,#38bdf8 0%,#bae6fd 75%,#e0f2fe 100%); border: 4px solid #fff; overflow: hidden; }
+        #bubbleCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+        .canvas-wrap { position: relative; width: 100%; height: 295px; background: #fffbeb; border: 4px dashed #c084fc; border-radius: 18px; overflow: hidden; margin: 10px 0; }
+        #drawingCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+        .color-dot { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .color-dot.selected { transform: scale(1.2); border-color: #0f172a; }
+
+        /* Mic & Xylophone */
+        .mic-btn { width: 86px; height: 86px; border-radius: 50%; font-size: 2.4rem; background: linear-gradient(135deg,#f43f5e,#e11d48); color: #fff; border: 5px solid #ffe4e6; box-shadow: 0 8px 20px rgba(225,29,72,0.3); }
+        .mic-btn.listening { background: linear-gradient(135deg,#10b981,#059669); border-color: #d1fae5; animation: pulseGlow 0.9s infinite; }
+        .xylo-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 210px; padding: 12px 6px; background: #fffbeb; border: 3px solid #fde68a; border-radius: 18px; }
+        .xylo-key { border-radius: 12px; color: #fff; font-weight: 800; font-family: var(--font-en); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 2px; box-shadow: 0 5px 0 rgba(0,0,0,0.22); }
+        .xylo-key.guide { outline: 4px solid #1e293b; animation: bounceNode 0.7s infinite; }
+
+        /* Tiles & Chips */
+        .tile-slot { min-width: 50px; height: 54px; padding: 0 12px; border-radius: 14px; border: 3px dashed #94a3b8; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+        .tile-slot.filled { border-style: solid; border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+        .tile-slot.hi { background: #fef08a; border-color: #eab308; color: #854d0e; transform: scale(1.1); }
+        .word-chip { padding: 8px 13px; border-radius: 13px; font-size: 1rem; font-weight: 800; background: #fff; border: 2px solid #93c5fd; color: #1e3a8a; box-shadow: 0 4px 0 rgba(37,99,235,0.2); display: inline-flex; flex-direction: column; align-items: center; }
+        .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+        /* Memory Flip */
+        .flip-card { perspective: 900px; height: 124px; cursor: pointer; }
+        .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+        .flip-f, .flip-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px; overflow: hidden; text-align: center; }
+        .flip-f { background: linear-gradient(135deg,#8b5cf6,#6d28d9); color: #fff; font-size: 1.8rem; border-bottom: 4px solid #4c1d95; }
+        .flip-b { transform: rotateY(180deg); background: #fff; border: 3px solid #f59e0b; }
+        .flip-b.matched { background: #ecfdf5; border-color: #10b981; }
+
+        /* Buddy Room */
+        .buddy-stage { position: relative; border-radius: 22px; overflow: hidden; min-height: 270px; border: 4px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+        .buddy-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.8); }
+        .buddy-fg { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .buddy-avatar-wrap { position: relative; width: 155px; height: 155px; }
+        .buddy-portrait { width: 155px; height: 155px; border-radius: 50%; overflow: hidden; border: 5px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s; }
+        .buddy-portrait.cheer { transform: scale(1.12) rotate(4deg); }
+        .wear-hat { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 2.8rem; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); }
+        .wear-glass { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; pointer-events: none; }
+        .wear-pet { position: absolute; bottom: -4px; right: -26px; font-size: 2.3rem; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); }
+
+        /* Lightbox Trilingual Stacked Rows */
+        .zoom-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 10px 14px; border-radius: 14px; margin-bottom: 8px; text-align: left;
+            border: 2px solid;
+        }
+        .zr-ta { background: var(--c-ta-bg); border-color: #fdba74; color: var(--c-ta-d); }
+        .zr-en { background: var(--c-en-bg); border-color: #93c5fd; color: var(--c-en); }
+        .zr-si { background: var(--c-si-bg); border-color: #6ee7b7; color: var(--c-si-d); }
+
+        /* Wheel & Modals */
+        .wheel-box { position: relative; width: 245px; height: 245px; margin: 10px auto; }
+        .wheel-pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 2rem; z-index: 5; }
+        #wheelSvg { width: 100%; height: 100%; transition: transform 3.8s cubic-bezier(0.17,0.67,0.14,1); }
+        .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.64); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+        .modal-card { background: #fff; border-radius: 24px; width: 100%; max-width: 660px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; border: 4px solid #fed7aa; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
+        .modal-hdr { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 800; }
+        .modal-body { padding: 16px; overflow-y: auto; }
+        .prog-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .prog-fill { height: 100%; border-radius: 999px; }
+        #toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 160; padding: 10px 20px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.92rem; box-shadow: 0 10px 25px rgba(0,0,0,0.22); max-width: 92vw; text-align: center; }
+
+        @keyframes shake { 0%,100%{transform:translateX(0);} 25%,75%{transform:translateX(-7px);} 50%{transform:translateX(7px);} }
+        .anim-shake { animation: shake 0.36s ease; }
+
+        @media (max-width: 620px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .xylo-bar { gap: 4px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="hdr-wrap">
+            <div class="hdr-row">
+                <div class="brand" onclick="switchTab('home')">
+                    <div class="brand-badge">🌍</div>
+                    <div>
+                        <h1>குட்டிப் பள்ளிக்கூடம் உலகம்</h1>
+                        <div class="brand-sub">
+                            <span class="lang-dot ld-ta">1. தமிழ்</span>
+                            <span class="lang-dot ld-en">2. English</span>
+                            <span class="lang-dot ld-si">3. සිංහල</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-bar">
+                    <span class="stat-pill stat-star">⭐ <span id="hdrStars">0</span></span>
+                    <span class="stat-pill stat-coin">🪙 <span id="hdrCoins">0</span></span>
+                    <button id="hdrGoalBtn" class="goal-btn" onclick="openWheelModal()">🎯 <span id="hdrGoalTxt" class="font-en">0/5</span></button>
+                </div>
+            </div>
+            <div class="hdr-row">
+                <div class="prof-bar">
+                    <button id="tabP4" class="prof-btn" onclick="switchProfile('age4')">
+                        <div id="p4AvSlot" class="prof-av"></div>
+                        <div>
+                            <div id="p4Nm" style="font-size:0.86rem; line-height:1.1;">குட்டி</div>
+                            <div style="font-size:0.68rem; opacity:0.9;">மழலையர் • வயது 4</div>
+                        </div>
+                    </button>
+                    <button id="tabP6" class="prof-btn" onclick="switchProfile('age6')">
+                        <div id="p6AvSlot" class="prof-av"></div>
+                        <div>
+                            <div id="p6Nm" style="font-size:0.86rem; line-height:1.1;">சுட்டி</div>
+                            <div style="font-size:0.68rem; opacity:0.9;">தரம் 1 • வயது 6</div>
+                        </div>
+                    </button>
+                </div>
+                <div class="stats-bar">
+                    <button id="btnSpeed" class="btn btn-xs btn-sky" onclick="toggleSpeed()">🐢 0.72x</button>
+                    <button id="btnHint" class="btn btn-xs btn-emerald" onclick="toggleHint()">தமிழ் உதவி: ON</button>
+                    <button id="btnSound" class="btn btn-xs btn-amber" onclick="toggleSound()">🔊</button>
+                    <button class="btn btn-xs btn-slate" onclick="openParentGate()">🔒 பெற்றோர்</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="mascotBanner" class="card mascot-banner">
+            <div id="miniOwlSlot" class="mascot-thumb" onclick="tapOwl()"></div>
+            <div class="mascot-bubble" id="mascotMsg">வணக்கம்! Hello! ஆயுபோவன்! இன்று 1. தமிழ் → 2. ஆங்கிலம் → 3. சிங்களம் கற்போமா? 📸🌟</div>
+        </div>
+
+        <div id="actNav" class="card act-nav hidden">
+            <button class="btn btn-sm btn-rose" onclick="exitActivity()">⬅️ திரும்பு</button>
+            <h2 id="actTitle"></h2>
+            <div id="roundBadge" class="round-pill hidden">⭐ 1/5</div>
+        </div>
+
+        <div id="app"></div>
+    </main>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button id="navHome" class="nav-tab active" onclick="switchTab('home')"><span class="ico">🏠</span><span>முகப்பு</span></button>
+            <button id="navPath" class="nav-tab" onclick="switchTab('path')"><span class="ico">🗺️</span><span>பயணம்</span></button>
+            <button id="navStories" class="nav-tab" onclick="switchTab('stories')"><span class="ico">📖</span><span>கதைகள்</span></button>
+            <button id="navDict" class="nav-tab" onclick="switchTab('dict')"><span class="ico">📚</span><span>அகராதி</span></button>
+            <button id="navBuddy" class="nav-tab" onclick="switchTab('buddy')"><span class="ico">🦉</span><span>நண்பன்</span></button>
+        </div>
+    </nav>
+
+    <!-- Full-Screen Trilingual Zoom Lightbox (Strict Order: 1. தமிழ் -> 2. English -> 3. සිංහල) -->
+    <div id="zoomModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal('zoomModal')">
+        <div class="modal-card" style="max-width:520px; border-color:var(--c-ta);">
+            <div class="modal-hdr" style="background:linear-gradient(135deg,var(--c-ta),var(--c-en));">
+                <div id="zoomTitle">படம்</div>
+                <button class="btn btn-xs btn-slate" onclick="closeModal('zoomModal')">✕</button>
+            </div>
+            <div class="modal-body center">
+                <div id="zoomPhotoSlot" style="margin-bottom:12px;"></div>
+                <div class="zoom-row zr-ta">
+                    <div><div style="font-size:0.7rem;font-weight:800;opacity:0.8;">1. தமிழ்</div><div id="zoomTa" style="font-size:1.3rem;font-weight:800;"></div></div>
+                    <button id="zoomSpeakTa" class="btn btn-sm btn-ta">🔊</button>
+                </div>
+                <div class="zoom-row zr-en">
+                    <div><div style="font-size:0.7rem;font-weight:800;opacity:0.8;">2. English</div><div id="zoomEn" class="font-en" style="font-size:1.3rem;font-weight:800;"></div></div>
+                    <button id="zoomSpeakEn" class="btn btn-sm btn-en">🔊</button>
+                </div>
+                <div class="zoom-row zr-si" id="zoomRowSi">
+                    <div><div style="font-size:0.7rem;font-weight:800;opacity:0.8;">3. සිංහල</div><div id="zoomSi" class="font-si" style="font-size:1.3rem;font-weight:800;"></div></div>
+                    <button id="zoomSpeakSi" class="btn btn-sm btn-si">🔊</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Round Complete Modal -->
+    <div id="roundModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width:400px; text-align:center; border-color:#10b981;">
+            <div class="modal-body" style="padding:22px;">
+                <div style="font-size:3rem;">🎉🏆🎉</div>
+                <h3 style="margin:6px 0; color:#059669; font-size:1.3rem;">அருமை! வென்றுவிட்டாய்!</h3>
+                <p id="roundModalTxt" style="font-weight:700; color:#475569; margin-bottom:10px;"></p>
+                <div id="roundRewardPills" class="flex-c" style="margin-bottom:12px;"></div>
+                <div id="unlockBox" class="hidden" style="background:#fef3c7; border:2px solid #f59e0b; border-radius:16px; padding:10px; margin-bottom:12px;">
+                    <div style="font-size:0.78rem; font-weight:800; color:#b45309; margin-bottom:6px;">📸 புதிய பட அட்டை திறக்கப்பட்டது!</div>
+                    <div id="unlockPhoto" style="max-width:130px; margin:0 auto 6px auto;"></div>
+                    <div id="unlockName" style="font-weight:800; font-size:0.9rem;"></div>
+                </div>
+                <div class="grid-2">
+                    <button class="btn btn-slate" onclick="closeModal('roundModal'); exitActivity();">முகப்பு</button>
+                    <button id="roundAgainBtn" class="btn btn-si">மீண்டும் விளையாடு</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucky Wheel Modal -->
+    <div id="wheelModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width:410px; text-align:center; border-color:#ec4899;">
+            <div class="modal-hdr" style="background:linear-gradient(135deg,#ec4899,#f97316);">
+                <div>🎡 அதிர்ஷ்டச் சக்கரம் (Lucky Wheel)</div>
+                <button class="btn btn-xs btn-slate" onclick="closeModal('wheelModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="wheelStatus" style="font-weight:800; color:#475569; margin:0 0 8px 0;"></p>
+                <div class="wheel-box"><div class="wheel-pointer">🔻</div><svg id="wheelSvg" viewBox="0 0 200 200"></svg></div>
+                <div id="wheelResult" style="min-height:26px; font-weight:800; color:#be185d; margin:8px 0;"></div>
+                <button id="spinBtn" class="btn btn-lg btn-pink" onclick="spinWheel()">🎡 சுழற்று! (SPIN!)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent Gate Modal -->
+    <div id="parentGateModal" class="modal-bg hidden">
+        <div class="modal-card" style="max-width:340px; text-align:center; border-color:var(--c-en);">
+            <div class="modal-body" style="padding:22px;">
+                <div style="font-size:2.2rem;">🔒👨‍👩‍👧‍👦</div>
+                <h3 style="margin:6px 0;">பெற்றோர் பகுதி</h3>
+                <p style="font-size:0.8rem; color:#64748b; margin-bottom:10px;">உள்ளே செல்ல விடை எழுதுங்கள்:</p>
+                <div id="gateQ" class="font-en" style="font-size:2rem; font-weight:800; color:var(--c-en); margin-bottom:10px;">6 + 4 = ?</div>
+                <input id="gateIn" type="number" inputmode="numeric" placeholder="விடை"
+                    style="width:120px; text-align:center; font-size:1.5rem; font-weight:800; padding:8px; border-radius:14px; border:2px solid #cbd5e1; margin-bottom:6px;">
+                <div id="gateErr" style="color:#e11d48; font-size:0.78rem; font-weight:700; min-height:18px; margin-bottom:10px;"></div>
+                <div class="grid-2">
+                    <button class="btn btn-slate" onclick="closeModal('parentGateModal')">மூடு</button>
+                    <button class="btn btn-en" onclick="verifyGate()">உள்ளே செல்</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent Dashboard Modal -->
+    <div id="parentDashModal" class="modal-bg hidden">
+        <div class="modal-card" style="border-color:var(--c-en);">
+            <div class="modal-hdr" style="background:linear-gradient(135deg,var(--c-ta),var(--c-en));">
+                <div>📊 பெற்றோர் பகுதி (Parent Dashboard)</div>
+                <button class="btn btn-xs btn-slate" onclick="closeModal('parentDashModal')">✕</button>
+            </div>
+            <div id="parentDashBody" class="modal-body" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <script>
+    /* ==========================================================================
+       1. REAL PHOTO ENGINE (BATCHED WIKIPEDIA API [35/BATCH] + COMMONS FALLBACK)
+       ========================================================================== */
+    const PHOTO_CACHE_KEY = 'kutti_photo_cache_v3';
+    const PHOTO_CATALOG = {
+        cat:'Cat', dog:'Dog', puppy:'Puppy', kitten:'Kitten', elephant:'Elephant',
+        lion:'Lion', tiger:'Tiger', cow:'Cow', goat:'Goat', rabbit:'Rabbit',
+        monkey:'Monkey', horse:'Horse', bear:'Bear', giraffe:'Giraffe', zebra:'Zebra',
+        panda:'Giant_panda', camel:'Camel', squirrel:'Squirrel', turtle:'Turtle',
+        frog:'Frog', whale:'Whale', fish:'Fish', kangaroo:'Kangaroo', pig:'Pig',
+        mouse:'Mouse', owl:'Owl', peacock:'Peacock', parrot:'Parrot', eagle:'Eagle',
+        duck:'Duck', butterfly:'Butterfly', bee:'Honey_bee', ant:'Ant',
+        apple:'Apple', banana:'Banana', mango:'Mango', grapes:'Grapes',
+        orange:'Orange_(fruit)', watermelon:'Watermelon', strawberry:'Strawberry',
+        pineapple:'Pineapple', carrot:'Carrot', tomato:'Tomato', potato:'Potato',
+        sunflower:'Sunflower', rose:'Rose', lotus:'Nelumbo_nucifera', leaf:'Leaf',
+        tree:'Tree', sun:'Sun', moon:'Moon', rainbow:'Rainbow',
+        car:'Car', bus:'Bus', train:'Train', airplane:'Airplane', bicycle:'Bicycle', ship:'Ship',
+        house:'House', umbrella:'Umbrella', violin:'Violin', ice_cream:'Ice_cream',
+        xylophone:'Xylophone', appam:'Appam', ladder:'Ladder', swing:'Swing_(seat)',
+        bridge:'Bridge', nest:'Nest'
+    };
+
+    const PhotoEngine = {
+        cache: {},
+        queue: new Set(),
+        timer: null,
+        init() {
+            try { this.cache = JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}'); } catch (e) { this.cache = {}; }
+        },
+        save() { try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(this.cache)); } catch (e) {} },
+        clearCache() {
+            this.cache = {}; this.queue.clear();
+            try { localStorage.removeItem(PHOTO_CACHE_KEY); } catch (e) {}
+            this.preloadAll();
+        },
+        getCachedCount() { return Object.keys(this.cache).length; },
+        getTotalCount() { return Object.keys(PHOTO_CATALOG).length; },
+
+        renderBox(key, alt = '', opts = {}) {
+            const url = this.cache[key];
+            const shape = opts.shape || '';
+            const zoom = opts.zoom
+                ? `<button class="zoom-pill" onclick="event.stopPropagation(); openZoom('${key}','${esc(opts.ta||'')}','${esc(opts.en||alt)}','${esc(opts.si||'')}','${esc(opts.siTa||'')}')">🔍</button>`
+                : '';
+            const inner = url
+                ? `<div class="photo-box ${shape} loaded" data-photo-key="${key}" data-alt="${esc(alt)}">${zoom}<img src="${url}" alt="${esc(alt)}" loading="lazy" onerror="PhotoEngine.onImgError(this,'${key}','${esc(alt)}')"></div>`
+                : `<div class="photo-box ${shape}" data-photo-key="${key}" data-alt="${esc(alt)}">${zoom}</div>`;
+            if (!url && PHOTO_CATALOG[key]) this.enqueue(key);
+            return opts.noFrame ? inner : `<div class="photo-frame">${inner}</div>`;
+        },
+
+        enqueue(key) {
+            if (this.cache[key] || !PHOTO_CATALOG[key]) return;
+            this.queue.add(key);
+            if (!this.timer) this.timer = setTimeout(() => this.flushBatch(), 50);
+        },
+
+        async flushBatch() {
+            this.timer = null;
+            const keys = Array.from(this.queue);
+            this.queue.clear();
+            if (!keys.length) return;
+
+            const missed = [];
+            for (let i = 0; i < keys.length; i += 35) {
+                const chunk = keys.slice(i, i + 35);
+                const titleToKeys = {};
+                chunk.forEach(k => {
+                    const t = PHOTO_CATALOG[k].replace(/_/g, ' ');
+                    if (!titleToKeys[t]) titleToKeys[t] = [];
+                    titleToKeys[t].push(k);
+                });
+                const titles = Object.keys(titleToKeys).join('|');
+                try {
+                    const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=420&redirects=1&titles=${encodeURIComponent(titles)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const normMap = {}, redirMap = {};
+                    (data.query?.normalized || []).forEach(n => { normMap[n.to] = n.from; });
+                    (data.query?.redirects || []).forEach(r => { redirMap[r.to] = r.from; });
+                    const pages = data.query?.pages || {};
+                    const foundKeys = new Set();
+                    Object.values(pages).forEach(pg => {
+                        const src = pg.thumbnail?.source;
+                        if (!src || /\.svg(\?|$)/i.test(src)) return;
+                        let orig = pg.title;
+                        if (redirMap[orig]) orig = redirMap[orig];
+                        if (normMap[orig]) orig = normMap[orig];
+                        const matched = titleToKeys[orig] || titleToKeys[pg.title] || [];
+                        matched.forEach(k => {
+                            this.cache[k] = src; foundKeys.add(k); this.hydrateDOM(k, src);
+                        });
+                    });
+                    chunk.forEach(k => { if (!foundKeys.has(k) && !this.cache[k]) missed.push(k); });
+                    this.save();
+                } catch (e) {}
+            }
+
+            // Wikimedia Commons fallback for any missed titles
+            for (const k of missed) {
+                if (this.cache[k]) continue;
+                try {
+                    const q = PHOTO_CATALOG[k].replace(/_/g, ' ');
+                    const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=420&gsrsearch=${encodeURIComponent(q)}`;
+                    const r = await fetch(cUrl);
+                    const d = await r.json();
+                    const pg = Object.values(d.query?.pages || {})[0];
+                    const src = pg?.imageinfo?.[0]?.thumburl || pg?.imageinfo?.[0]?.url;
+                    if (src && !/\.svg(\?|$)/i.test(src)) {
+                        this.cache[k] = src; this.hydrateDOM(k, src); this.save();
+                    }
+                } catch (e) {}
+            }
+        },
+
+        hydrateDOM(key, url) {
+            document.querySelectorAll(`[data-photo-key="${key}"]`).forEach(box => {
+                if (box.querySelector('img')?.src === url) return;
+                const alt = box.getAttribute('data-alt') || key;
+                const zoomBtn = box.querySelector('.zoom-pill');
+                box.innerHTML = '';
+                if (zoomBtn) box.appendChild(zoomBtn);
+                const img = document.createElement('img');
+                img.src = url; img.alt = alt; img.loading = 'lazy';
+                img.onload = () => box.classList.add('loaded');
+                img.onerror = () => PhotoEngine.onImgError(img, key, alt);
+                box.appendChild(img);
+                if (img.complete) box.classList.add('loaded');
+            });
+            document.querySelectorAll(`[data-bg-key="${key}"]`).forEach(img => { img.src = url; });
+        },
+
+        onImgError(img, key, alt) {
+            const box = img.parentElement;
+            if (box) {
+                box.classList.add('loaded');
+                box.innerHTML = `<div class="photo-fallback"><span>${alt || key}</span></div>`;
+            }
+        },
+
+        preloadAll() { Object.keys(PHOTO_CATALOG).forEach(k => this.enqueue(k)); }
+    };
+    PhotoEngine.init();
+
+    function esc(s) { return String(s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+    // Full-Screen Zoom Lightbox (Strict 1. தமிழ் -> 2. English -> 3. සිංහල)
+    function openZoom(key, ta, en, si, siTa) {
+        SFX.tap();
+        document.getElementById('zoomTitle').textContent = ta || en;
+        document.getElementById('zoomPhotoSlot').innerHTML = PhotoEngine.renderBox(key, ta || en);
+        document.getElementById('zoomTa').textContent = ta || '—';
+        document.getElementById('zoomEn').textContent = en || '—';
+        document.getElementById('zoomSi').textContent = si ? `${si}${siTa ? ' (' + siTa + ')' : ''}` : '—';
+        document.getElementById('zoomSpeakTa').onclick = () => speakTa(ta || en);
+        document.getElementById('zoomSpeakEn').onclick = () => speakEn(en || ta);
+        document.getElementById('zoomSpeakSi').onclick = () => speakSi(si || en, siTa || ta);
+        document.getElementById('zoomRowSi').style.display = si ? 'flex' : 'none';
+        document.getElementById('zoomModal').classList.remove('hidden');
+        if (ta) speakTa(ta); else speakEn(en);
+    }
+
+    /* ==========================================================================
+       2. TRILINGUAL SPEECH ENGINE & WEB AUDIO SFX (WITH 8-NOTE XYLOPHONE)
+       ========================================================================== */
+    let audioCtx = null;
+    function getCtx() {
+        if (!STATE.soundOn) return null;
+        if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+    function tone(f, d, type='sine', del=0, v=0.16) {
+        try {
+            const c = getCtx(); if (!c) return;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = type; o.frequency.setValueAtTime(f, c.currentTime + del);
+            g.gain.setValueAtTime(v, c.currentTime + del);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + del + d);
+            o.connect(g); g.connect(c.destination);
+            o.start(c.currentTime + del); o.stop(c.currentTime + del + d);
+        } catch (e) {}
+    }
+    const SFX = {
+        tap: () => tone(560, 0.06, 'sine', 0, 0.12),
+        pop: () => { tone(420, 0.05, 'sine', 0, 0.15); tone(760, 0.07, 'sine', 0.03, 0.14); },
+        coin: () => { tone(987, 0.08, 'triangle', 0, 0.15); tone(1318, 0.16, 'triangle', 0.07, 0.15); },
+        correct: () => { tone(523, 0.1, 'triangle', 0, 0.18); tone(659, 0.1, 'triangle', 0.09, 0.18); tone(784, 0.2, 'triangle', 0.18, 0.2); },
+        boing: () => { tone(240, 0.13, 'sine', 0, 0.14); tone(190, 0.16, 'sine', 0.09, 0.14); },
+        fanfare: () => [523,659,784,1046].forEach((f,i) => tone(f, 0.22, 'triangle', i*0.09, 0.2)),
+        xylo: (f) => { tone(f, 0.42, 'sine', 0, 0.24); tone(f*2, 0.18, 'triangle', 0, 0.06); }
+    };
+
+    let VOICES = [];
+    function loadVoices() { if ('speechSynthesis' in window) VOICES = window.speechSynthesis.getVoices() || []; }
+    if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function speakTa(txt, onEnd) {
+        if (!STATE.soundOn || !('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+        try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt);
+            const v = VOICES.find(x => /ta-(IN|LK)/i.test(x.lang)) || VOICES.find(x => x.lang.startsWith('ta'));
+            if (v) u.voice = v;
+            u.lang = v ? v.lang : 'ta-IN'; u.rate = Math.min(0.95, STATE.speechRate + 0.12);
+            if (onEnd) u.onend = onEnd;
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onEnd) onEnd(); }
+    }
+    function speakEn(txt, onEnd) {
+        if (!STATE.soundOn || !('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+        try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt);
+            const v = VOICES.find(x => /en-(US|GB)/i.test(x.lang)) || VOICES.find(x => x.lang.startsWith('en'));
+            if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-US'; u.rate = STATE.speechRate; u.pitch = 1.05;
+            if (onEnd) u.onend = onEnd;
+            window.speechSynthesis.speak(u);
+        } catch (e) { if (onEnd) onEnd(); }
+    }
+    function speakSi(siText, taPhonetic = '', onEnd) {
+        if (!STATE.soundOn || !('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+        try {
+            window.speechSynthesis.cancel();
+            const siV = VOICES.find(v => /^si(-|_)?/i.test(v.lang) || /sinhala/i.test(v.name));
+            if (siV) {
+                const u = new SpeechSynthesisUtterance(siText);
+                u.voice = siV; u.lang = siV.lang || 'si-LK'; u.rate = STATE.speechRate;
+                if (onEnd) u.onend = onEnd;
+                window.speechSynthesis.speak(u);
+            } else if (taPhonetic) {
+                speakTa(taPhonetic, onEnd);
+            } else {
+                const u = new SpeechSynthesisUtterance(siText);
+                u.lang = 'si-LK'; u.rate = STATE.speechRate;
+                if (onEnd) u.onend = onEnd;
+                window.speechSynthesis.speak(u);
+            }
+        } catch (e) { if (onEnd) onEnd(); }
+    }
+
+    /* ==========================================================================
+       3. STATE, DUAL PROFILES, 24 COLLECTIBLE ALBUM CARDS & BUDDY SHOP
+       ========================================================================== */
+    const STORAGE_KEY = 'kp_trilingual_world_v5';
+    const AVATAR_PHOTOS = [
+        { k:'puppy', n:'நாய்க்குட்டி' }, { k:'lion', n:'சிங்கம்' }, { k:'rabbit', n:'முயல்' },
+        { k:'panda', n:'பாண்டா' }, { k:'kitten', n:'பூனைக்குட்டி' }, { k:'owl', n:'ஆந்தை' },
+        { k:'elephant', n:'யானை' }, { k:'butterfly', n:'பட்டாம்பூச்சி' }
+    ];
+    const ALBUM_CARDS = [
+        { k:'elephant', ta:'யானை', en:'Elephant', si:'අලියා', siTa:'அலியா', req:2 },
+        { k:'peacock', ta:'மயில்', en:'Peacock', si:'මොනරා', siTa:'மொனரா', req:4 },
+        { k:'mango', ta:'மாம்பழம்', en:'Mango', si:'අඹ', siTa:'அம்ப', req:6 },
+        { k:'butterfly', ta:'பட்டாம்பூச்சி', en:'Butterfly', si:'සමනලයා', siTa:'சமனலயா', req:8 },
+        { k:'lion', ta:'சிங்கம்', en:'Lion', si:'සිංහයා', siTa:'சிங்ஹயா', req:10 },
+        { k:'rainbow', ta:'வானவில்', en:'Rainbow', si:'දේදුන්න', siTa:'தேதுன்ன', req:12 },
+        { k:'train', ta:'ரயில்', en:'Train', si:'කෝච්චිය', siTa:'கோச்சிய', req:15 },
+        { k:'airplane', ta:'விமானம்', en:'Airplane', si:'ගුවන් යානය', siTa:'குவன் யானய', req:18 },
+        { k:'whale', ta:'திமிங்கிலம்', en:'Whale', si:'තල්මසා', siTa:'தல்மஸா', req:21 },
+        { k:'lotus', ta:'தாமரை', en:'Lotus', si:'නෙළුම් මල', siTa:'நெலும் மல', req:24 },
+        { k:'turtle', ta:'ஆமை', en:'Turtle', si:'ඉබ්බා', siTa:'இப்பா', req:27 },
+        { k:'panda', ta:'பாண்டா', en:'Panda', si:'පැන්ඩා', siTa:'பென்டா', req:30 },
+        { k:'sunflower', ta:'சூரியகாந்தி', en:'Sunflower', si:'සූරියකාන්ත', siTa:'சூரியகாந்த', req:34 },
+        { k:'tiger', ta:'புலி', en:'Tiger', si:'කොටියා', siTa:'கொட்டியா', req:38 },
+        { k:'parrot', ta:'கிளி', en:'Parrot', si:'ගිරවා', siTa:'கிரவா', req:42 },
+        { k:'horse', ta:'குதிரை', en:'Horse', si:'අශ්වයා', siTa:'அஷ்வயா', req:46 },
+        { k:'giraffe', ta:'ஒட்டகச்சிவிங்கி', en:'Giraffe', si:'ජිරාෆ්', siTa:'ஜிராப்', req:50 },
+        { k:'zebra', ta:'வரிக்குதிரை', en:'Zebra', si:'සීබ්‍රා', siTa:'சீப்ரா', req:55 },
+        { k:'kangaroo', ta:'கங்காரு', en:'Kangaroo', si:'කැන්ගරුවා', siTa:'கெங்கருவா', req:60 },
+        { k:'ship', ta:'கப்பல்', en:'Ship', si:'නැව', siTa:'நெவ', req:65 },
+        { k:'strawberry', ta:'ஸ்ட்ராபெர்ரி', en:'Strawberry', si:'ස්ට්‍රෝබෙරි', siTa:'ஸ்ட்ரோபெரி', req:70 },
+        { k:'bear', ta:'கரடி', en:'Bear', si:'වලසා', siTa:'வலஸா', req:75 },
+        { k:'bridge', ta:'பாலம்', en:'Bridge', si:'පාලම', siTa:'பாலம', req:82 },
+        { k:'owl', ta:'மணி ஆந்தை', en:'Owl', si:'බකමූණා', siTa:'பகமூணா', req:90 }
+    ];
+
+    const BUDDY_BGS = [
+        { id:'tree', k:'tree', name:'பசுமை மரம்', cost:0 },
+        { id:'sunflower', k:'sunflower', name:'சூரியகாந்தி தோட்டம்', cost:15 },
+        { id:'rainbow', k:'rainbow', name:'வானவில் வானம்', cost:20 },
+        { id:'bridge', k:'bridge', name:'அழகிய பாலம்', cost:25 }
+    ];
+    const BUDDY_ITEMS = [
+        { id:'crown', slot:'hat', ico:'👑', name:'தங்க கிரீடம்', cost:12 },
+        { id:'grad', slot:'hat', ico:'🎓', name:'பட்டதாரி தொப்பி', cost:15 },
+        { id:'wiz', slot:'hat', ico:'🎩', name:'மந்திரத் தொப்பி', cost:18 },
+        { id:'sunG', slot:'glass', ico:'🕶️', name:'கூலிங் கிளாஸ்', cost:10 },
+        { id:'starG', slot:'glass', ico:'🤓', name:'படிப்புக் கண்ணாடி', cost:12 },
+        { id:'petCat', slot:'pet', ico:'🐱', name:'பூனைக்குட்டி', cost:16 },
+        { id:'petDog', slot:'pet', ico:'🐶', name:'நாய்க்குட்டி', cost:16 },
+        { id:'petBut', slot:'pet', ico:'🦋', name:'பட்டாம்பூச்சி', cost:14 }
+    ];
+
+    function makeProfile(name, avatarKey) {
+        return {
+            name, avatarKey, stars: 0, coins: 25, dailyDone: 0, wheelSpins: 1,
+            pathDone: {}, ownedBgs: ['tree'], activeBg: 'tree',
+            ownedItems: [], equipped: { hat:'', glass:'', pet:'' },
+            skills: { tamil:0, english:0, sinhala:0, math:0 }
+        };
+    }
+
+    let STATE = (() => {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const p = JSON.parse(raw);
+                return {
+                    activeProfile: p.activeProfile || 'age4',
+                    activeTab: p.activeTab || 'home',
+                    homeFilter: p.homeFilter || 'all',
+                    speechRate: p.speechRate || 0.72,
+                    tamilHint: p.tamilHint !== undefined ? p.tamilHint : true,
+                    soundOn: p.soundOn !== undefined ? p.soundOn : true,
+                    profiles: {
+                        age4: { ...makeProfile('குட்டி','puppy'), ...(p.profiles?.age4 || {}) },
+                        age6: { ...makeProfile('சுட்டி','lion'), ...(p.profiles?.age6 || {}) }
+                    }
+                };
+            }
+        } catch (e) {}
+        return {
+            activeProfile:'age4', activeTab:'home', homeFilter:'all',
+            speechRate:0.72, tamilHint:true, soundOn:true,
+            profiles:{ age4:makeProfile('குட்டி','puppy'), age6:makeProfile('சுட்டி','lion') }
+        };
+    })();
+
+    let ACTIVE_GAME = null, ACTIVE_PATH_NODE = null, BUBBLE_RAF = null, GATE_ANS = 10;
+    let ROUND = { active:false, current:1, total:5, restartFn:null };
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {} }
+    function getP() { return STATE.profiles[STATE.activeProfile]; }
+
+    /* ==========================================================================
+       4. CONFETTI, TOAST, REWARDS & HEADER
+       ========================================================================== */
+    const confList = []; let confRAF = null;
+    function launchConfetti(n = 70) {
+        const c = document.getElementById('confettiCanvas'); c.width = window.innerWidth; c.height = window.innerHeight;
+        const cols = ['#f97316','#2563eb','#059669','#7c3aed','#eab308','#ec4899'];
+        for (let i=0; i<n; i++) confList.push({ x:c.width*(0.2+Math.random()*0.6), y:c.height*0.45, vx:(Math.random()-0.5)*14, vy:-6-Math.random()*10, s:7+Math.random()*5, col:cols[i%6], r:Math.random()*360, vr:(Math.random()-0.5)*14, life:1 });
+        if (!confRAF) (function anim(){
+            const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+            for (let i=confList.length-1; i>=0; i--) {
+                const p = confList[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.35; p.r+=p.vr; p.life-=0.016;
+                if (p.life<=0 || p.y>c.height+20) { confList.splice(i,1); continue; }
+                ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180); ctx.globalAlpha=p.life; ctx.fillStyle=p.col; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); ctx.restore();
+            }
+            if (confList.length) confRAF = requestAnimationFrame(anim); else { confRAF = null; ctx.clearRect(0,0,c.width,c.height); }
+        })();
+    }
+
+    let toastT = null;
+    function showToast(msg, ok = true) {
+        const t = document.getElementById('toast'); t.textContent = msg; t.style.background = ok ? '#059669' : '#f97316';
+        t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 1550);
+    }
+    function setMascot(msg) { document.getElementById('mascotMsg').textContent = msg; }
+    function tapOwl() {
+        SFX.correct(); speakTa('வணக்கம்! இன்று தமிழ், ஆங்கிலம், சிங்களம் கற்போம்!');
+        showToast('🦉 வணக்கம்! Hello! ஆயுபோவன்!', true);
+        const bp = document.querySelector('.buddy-portrait');
+        if (bp) { bp.classList.add('cheer'); setTimeout(() => bp.classList.remove('cheer'), 400); }
+    }
+
+    function award(skillKey, stars = 1, coins = 3) {
+        const p = getP(); const prev = p.stars; p.stars += stars; p.coins += coins;
+        if (skillKey && p.skills[skillKey] !== undefined) p.skills[skillKey] += 1;
+        saveState(); updateHeader();
+        return ALBUM_CARDS.find(s => prev < s.req && p.stars >= s.req) || null;
+    }
+
+    function completeActivityBonus(skillKey, st = 2, cn = 8) {
+        const p = getP(); p.dailyDone += 1;
+        if (p.dailyDone === 5) { p.wheelSpins += 1; showToast('🎯 இன்றைய இலக்கு முடிந்தது! 🎡 இலவச சுழற்சி!', true); }
+        if (ACTIVE_PATH_NODE) p.pathDone[ACTIVE_PATH_NODE] = 3;
+        const unlocked = award(skillKey, st, cn);
+        SFX.fanfare(); launchConfetti(80);
+        document.getElementById('roundModalTxt').textContent = `${p.name}, அருமையாக முடித்துவிட்டாய்!`;
+        document.getElementById('roundRewardPills').innerHTML = `<span class="stat-pill stat-star">+${st} ⭐</span><span class="stat-pill stat-coin">+${cn} 🪙</span>`;
+        const box = document.getElementById('unlockBox');
+        if (unlocked) {
+            box.classList.remove('hidden');
+            document.getElementById('unlockPhoto').innerHTML = PhotoEngine.renderBox(unlocked.k, unlocked.ta, { noFrame:true });
+            document.getElementById('unlockName').textContent = `${unlocked.ta} • ${unlocked.en} • ${unlocked.si}`;
+        } else box.classList.add('hidden');
+        document.getElementById('roundAgainBtn').onclick = () => { closeModal('roundModal'); if (ROUND.restartFn) ROUND.restartFn(); };
+        document.getElementById('roundModal').classList.remove('hidden');
+    }
+
+    function startRound(total, restartFn) { ROUND = { active:true, current:1, total, restartFn }; updateRoundBadge(); }
+    function stopRound() { ROUND.active = false; document.getElementById('roundBadge').classList.add('hidden'); }
+    function updateRoundBadge() { const b = document.getElementById('roundBadge'); if (ROUND.active) { b.classList.remove('hidden'); b.textContent = `⭐ ${ROUND.current}/${ROUND.total}`; } else b.classList.add('hidden'); }
+    function advanceRound(skillKey, nextFn) {
+        award(skillKey, 1, 2);
+        if (ROUND.current >= ROUND.total) completeActivityBonus(skillKey, 2, 8);
+        else { ROUND.current++; updateRoundBadge(); setTimeout(nextFn, 800); }
+    }
+    function closeModal(id) { SFX.tap(); document.getElementById(id).classList.add('hidden'); }
+
+    function updateHeader() {
+        const p = getP();
+        document.getElementById('hdrStars').textContent = p.stars;
+        document.getElementById('hdrCoins').textContent = p.coins;
+        document.getElementById('hdrGoalTxt').textContent = `${Math.min(p.dailyDone,5)}/5`;
+        document.getElementById('hdrGoalBtn').className = 'goal-btn' + (p.wheelSpins > 0 ? ' ready' : '');
+        document.getElementById('p4Nm').textContent = STATE.profiles.age4.name;
+        document.getElementById('p6Nm').textContent = STATE.profiles.age6.name;
+        document.getElementById('p4AvSlot').innerHTML = PhotoEngine.renderBox(STATE.profiles.age4.avatarKey || 'puppy', 'Age 4', { shape:'square', noFrame:true });
+        document.getElementById('p6AvSlot').innerHTML = PhotoEngine.renderBox(STATE.profiles.age6.avatarKey || 'lion', 'Age 6', { shape:'square', noFrame:true });
+        document.getElementById('tabP4').className = 'prof-btn' + (STATE.activeProfile === 'age4' ? ' act4' : '');
+        document.getElementById('tabP6').className = 'prof-btn' + (STATE.activeProfile === 'age6' ? ' act6' : '');
+        document.getElementById('btnSpeed').textContent = STATE.speechRate < 0.85 ? '🐢 0.72x' : '🐇 0.95x';
+        document.getElementById('btnHint').textContent = STATE.tamilHint ? 'தமிழ் உதவி: ON' : 'தமிழ் உதவி: OFF';
+        document.getElementById('btnSound').textContent = STATE.soundOn ? '🔊' : '🔇';
+        document.getElementById('miniOwlSlot').innerHTML = PhotoEngine.renderBox('owl', 'Owl', { shape:'square', noFrame:true });
+    }
+    function toggleSpeed() { SFX.tap(); STATE.speechRate = STATE.speechRate < 0.85 ? 0.95 : 0.72; saveState(); updateHeader(); speakEn(STATE.speechRate < 0.85 ? 'Slow speed' : 'Normal speed'); }
+    function toggleHint() { SFX.tap(); STATE.tamilHint = !STATE.tamilHint; saveState(); updateHeader(); if (ACTIVE_GAME) launchGame(ACTIVE_GAME.id, ACTIVE_GAME.title, ACTIVE_PATH_NODE, true, ACTIVE_GAME.arg); }
+    function toggleSound() { STATE.soundOn = !STATE.soundOn; saveState(); updateHeader(); if (STATE.soundOn) SFX.tap(); }
+    function switchProfile(k) { SFX.tap(); STATE.activeProfile = k; saveState(); updateHeader(); exitActivity(); }
+    function stopLoops() { if (BUBBLE_RAF) { cancelAnimationFrame(BUBBLE_RAF); BUBBLE_RAF = null; } }
+
+    function switchTab(tab) {
+        SFX.tap(); stopLoops(); ACTIVE_GAME = null; ACTIVE_PATH_NODE = null; stopRound();
+        STATE.activeTab = tab; saveState();
+        document.getElementById('actNav').classList.add('hidden');
+        document.getElementById('mascotBanner').classList.remove('hidden');
+        ['home','path','stories','dict','buddy'].forEach(t => {
+            const el = document.getElementById('nav' + t[0].toUpperCase() + t.slice(1));
+            if (el) el.classList.toggle('active', t === tab);
+        });
+        if (tab === 'home') renderHomeHub();
+        else if (tab === 'path') renderAdventurePath();
+        else if (tab === 'stories') initStorybooks();
+        else if (tab === 'dict') initPictureDict();
+        else if (tab === 'buddy') renderBuddyRoom();
+    }
+    function exitActivity() { stopLoops(); ACTIVE_GAME = null; ACTIVE_PATH_NODE = null; stopRound(); switchTab(STATE.activeTab || 'home'); }
+
+    /* ==========================================================================
+       5. TAB 1: HOME HUB (STRICT: 1. தமிழ் → 2. ஆங்கிலம் → 3. சிங்களம் → 4. கணிதம் & இசை)
+       ========================================================================== */
+    function renderHomeHub() {
+        const is4 = STATE.activeProfile === 'age4';
+        const f = STATE.homeFilter || 'all';
+        setMascot(`வணக்கம் ${getP().name}! 1. தமிழ் → 2. ஆங்கிலம் → 3. சிங்களம் வரிசையில் விளையாடலாமா? 🌟`);
+
+        const shelves = [
+            {
+                key:'ta', num:1, cls:'shelf-ta', badgeBg:'var(--c-ta)', title:'1. 🟠 தமிழ் (Tamil)',
+                games: [
+                    { id:'tamilVowels', ico:'அ', t:'தமிழ் உயிரெழுத்துக்கள் (அ–ஔ)', s:'உண்மையான படங்கள் + Quiz' },
+                    { id:'tamilWords', ico:'🧩', t:is4?'படம் பார்த்து தமிழ் சொல்':'தமிழ் சொல் உருவாக்கம்', s:is4?'படம் தொட்டு தமிழ் கற்கலாம்':'மலர், பூனை, யானை, கிளி உருவாக்கம்' },
+                    { id:'bubblePop', ico:'🫧', t:'தமிழ் குமிழி உடை', s:'அ–ஔ குமிழி விளையாட்டு', arg:'ta' },
+                    { id:'tracingBoard', ico:'✍️', t:'தமிழ் எழுதிப் பழகு', s:'அ–ஔ எழுத்துப் பயிற்சி', arg:'tamil' }
+                ]
+            },
+            {
+                key:'en', num:2, cls:'shelf-en', badgeBg:'var(--c-en)', title:'2. 🔵 ஆங்கிலம் (English)',
+                games: [
+                    { id:'abcPhonics', ico:'🔤', t:'ABC Phonics & Sounds', s:'A–Z Real Photos + Phonics Quiz' },
+                    { id:is4?'enListenTap':'enCvcSpell', ico:is4?'📸':'🐝', t:is4?'English Words (Listen & Tap)':'CVC, Spelling & Sentences', s:is4?'Categorized Real Photo Quiz':'-at/-an/-ig, Spelling Bee & 10 Sentences' },
+                    { id:'enTalk', ico:'💬', t:'English Talk (கேட்டுப் பதில் சொல்)', s:'Greetings, Polite Words, Opposites' },
+                    { id:'tracingBoard', ico:'✍️', t:'English எழுதிப் பழகு', s:'A–Z & a–z Tracing Board', arg:'en' }
+                ]
+            },
+            {
+                key:'si', num:3, cls:'shelf-si', badgeBg:'var(--c-si)', title:'3. 🟢 சிங்களம் (සිංහල)',
+                games: [
+                    { id:'siVowels', ico:'අ', t:'சிங்கள உயிரெழுத்துக்கள் (අ–ඕ)', s:'Real Photos + தமிழ் உச்சரிப்பு + Quiz' },
+                    { id:'siNumPic', ico:'🔢', t:'சிங்கள எண்கள் & படச் சொற்கள்', s:'එක–දහය (1–10) + Listen & Tap' },
+                    { id:'siTalkWords', ico:'💬', t:is4?'தினசரி சிங்கள உரையாடல்':'சிங்கள உரையாடல், சொல் & வாக்கியம்', s:is4?'12 Everyday Phrases + Quiz':'Phrases + Word & Sentence Builder' },
+                    { id:'tracingBoard', ico:'✍️', t:'சிங்களம் எழுதிப் பழகு', s:'සිංහල අ–ඕ Tracing Board', arg:'si' }
+                ]
+            },
+            {
+                key:'ma', num:4, cls:'shelf-ma', badgeBg:'var(--c-ma)', title:'4. 🟣 கணிதம், இசை & மும்மொழி விளையாட்டுகள்',
+                games: [
+                    { id:'bubblePop', ico:'🫧', t:'குமிழி உடை (மும்மொழி)', s:'1. தமிழ் | 2. English | 3. සිංහල', arg:'ta' },
+                    { id:'voiceStudio', ico:'🗣️', t:'சொல்லிப் பழகு (Speak Studio)', s:'1. தமிழ் | 2. English | 3. සිංහල', arg:'ta' },
+                    { id:'memoryMatch', ico:'🃏', t:'நினைவாற்றல் (Memory Match)', s:'Real Photo ↔ தமிழ் / EN / සිංහල' },
+                    { id:'mathMagic', ico:'🔢', t:'கணித வித்தை (Math Magic)', s:is4?'1–10 Trilingual Photo Counting':'+, − & Compare (< > =)' },
+                    { id:'xylophone', ico:'🎹', t:'வண்ண சைலோபோன்', s:'8-Bar Musical Piano + 3 Songs' },
+                    { id:'tracingBoard', ico:'🎨', t:'எழுதிப் பழகு & ஓவியப் பலகை', s:'தமிழ் | English | සිංහල | 1–10 | ஓவியம்', arg:'tamil' }
+                ]
+            }
+        ];
+
+        const shown = f === 'all' ? shelves : shelves.filter(s => s.key === f);
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${f==='all'?'btn-amber':'btn-slate'}" onclick="SFX.tap(); STATE.homeFilter='all'; renderHomeHub();">🌟 அனைத்தும்</button>
+                <button class="btn btn-xs ${f==='ta'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); STATE.homeFilter='ta'; renderHomeHub();">1. 🟠 தமிழ்</button>
+                <button class="btn btn-xs ${f==='en'?'btn-en':'btn-slate'}" onclick="SFX.tap(); STATE.homeFilter='en'; renderHomeHub();">2. 🔵 ஆங்கிலம்</button>
+                <button class="btn btn-xs ${f==='si'?'btn-si':'btn-slate'}" onclick="SFX.tap(); STATE.homeFilter='si'; renderHomeHub();">3. 🟢 சிங்களம்</button>
+                <button class="btn btn-xs ${f==='ma'?'btn-ma':'btn-slate'}" onclick="SFX.tap(); STATE.homeFilter='ma'; renderHomeHub();">4. 🟣 கணிதம் & இசை</button>
+            </div>
+            ${shown.map(sh => `
+                <section class="lang-shelf ${sh.cls}">
+                    <div class="shelf-hdr">
+                        <h2 class="shelf-title"><span class="step-badge" style="background:${sh.badgeBg};">${sh.num}</span> ${sh.title}</h2>
+                    </div>
+                    <div class="hub-grid">
+                        ${sh.games.map(g => `
+                            <button class="game-tile gt-${sh.key}" onclick="launchGame('${g.id}','${esc(g.t)}',null,false,'${g.arg||''}')">
+                                <div class="tile-ico font-si">${g.ico}</div>
+                                <div><h3>${g.t}</h3><p>${g.s}</p></div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </section>
+            `).join('')}
+        `;
+    }
+
+    /* ==========================================================================
+       6. TAB 2: 12-STEP ADVENTURE PATH (1-4 தமிழ், 5-8 ஆங்கிலம், 9-12 சிங்களம்)
+       ========================================================================== */
+    function getAdventureStages() {
+        const is4 = STATE.activeProfile === 'age4';
+        return [
+            // 1-4: தமிழ்
+            { sid:'st1', game:'tamilVowels', icon:'அ', title:'தமிழ் உயிரெழுத்துக்கள்', sub:'அ–ஔ உண்மையான படங்கள்', col:'#f97316' },
+            { sid:'st2', game:'tamilWords', icon:'🧩', title:'தமிழ் சொற்கள்', sub:is4?'படம் பார்த்து தமிழ் சொல்':'தமிழ் சொல் உருவாக்கம்', col:'#ea580c' },
+            { sid:'st3', game:'bubblePop', arg:'ta', icon:'🫧', title:'தமிழ் குமிழி உடை', sub:'அ–ஔ குமிழிகள்', col:'#f97316' },
+            { sid:'st4', game:'storyDirect', arg:'0', icon:'📖', title:'தமிழ் கதை', sub:'குட்டிப் பூனையும் பூந்தோட்டமும்', col:'#ea580c' },
+            // 5-8: ஆங்கிலம்
+            { sid:'st5', game:'abcPhonics', icon:'🔤', title:'ABC Phonics', sub:'A–Z Real Photos & Sounds', col:'#2563eb' },
+            { sid:'st6', game:is4?'enListenTap':'enCvcSpell', icon:'🐝', title:is4?'English Words':'CVC & Spelling', sub:is4?'Listen & Tap Photo':'Phonics, Spelling & Sentences', col:'#1d4ed8' },
+            { sid:'st7', game:'enTalk', icon:'💬', title:'English Talk', sub:'Greetings, Opposites & Quiz', col:'#2563eb' },
+            { sid:'st8', game:'storyDirect', arg:'1', icon:'📖', title:'English Story', sub:'The Happy Little Puppy', col:'#1d4ed8' },
+            // 9-12: சிங்களம்
+            { sid:'st9', game:'siVowels', icon:'අ', title:'சிங்கள எழுத்து & எண்கள்', sub:'අ–ඕ + தமிழ் உச்சரிப்பு', col:'#059669' },
+            { sid:'st10', game:'siNumPic', icon:'📸', title:'சிங்கள படச் சொற்கள்', sub:'எண்கள் (1–10) & Listen & Tap', col:'#047857' },
+            { sid:'st11', game:'siTalkWords', icon:'💬', title:'சிங்கள உரையாடல் & சொல்', sub:'ආයුබෝවන්! Phrases & Builder', col:'#059669' },
+            { sid:'st12', game:'storyDirect', arg:'3', icon:'📖', title:'சிங்கள கதை', sub:'මගේ සුරතල් පූසා', col:'#047857' }
+        ];
+    }
+
+    function renderAdventurePath() {
+        const stages = getAdventureStages(), p = getP();
+        let cur = stages.findIndex(s => !p.pathDone[s.sid]); if (cur === -1) cur = stages.length - 1;
+        setMascot(`12-நிலை சாகசப் பயணம்: 1–4 🟠 தமிழ் → 5–8 🔵 ஆங்கிலம் → 9–12 🟢 சிங்களம்!`);
+        let html = '';
+        stages.forEach((st, i) => {
+            if (i === 0) html += `<div class="center"><span class="path-zone-hdr" style="background:var(--c-ta);">பகுதி 1: 🟠 தமிழ் (நிலைகள் 1–4)</span></div>`;
+            if (i === 4) html += `<div class="center"><span class="path-zone-hdr" style="background:var(--c-en);">பகுதி 2: 🔵 ஆங்கிலம் (நிலைகள் 5–8)</span></div>`;
+            if (i === 8) html += `<div class="center"><span class="path-zone-hdr" style="background:var(--c-si);">பகுதி 3: 🟢 சிங்களம் (நிலைகள் 9–12)</span></div>`;
+            html += `
+                <div class="path-node-wrap" style="padding-left:${i%2===0?'0px':'22px'};">
+                    <button class="path-node ${i===cur?'current':''}" style="background:${st.col};" onclick="launchGame('${st.game}','${esc(st.title)}','${st.sid}',false,'${st.arg||''}')">
+                        <span class="font-si">${st.icon}</span><span class="font-en" style="font-size:0.65rem;font-weight:800;">${i+1}</span>
+                    </button>
+                    <div class="path-info" onclick="launchGame('${st.game}','${esc(st.title)}','${st.sid}',false,'${st.arg||''}')">
+                        <h4>${i+1}. ${st.title}</h4><p class="font-en">${st.sub}</p>
+                        <div style="font-size:0.86rem;margin-top:2px;">${p.pathDone[st.sid] ? '⭐⭐⭐' : (i===cur ? '👉 இப்போது விளையாடு!' : '☆☆☆')}</div>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('app').innerHTML = `<div class="card"><h2 class="center" style="margin:0 0 8px 0; font-size:1.15rem; color:var(--c-ta-d);">🗺️ 12-நிலை மும்மொழி சாகசப் பயணம்</h2><div class="path-container">${html}</div></div>`;
+    }
+
+    function launchGame(id, title, pathNode = null, keepRound = false, arg = '') {
+        if (!keepRound) { SFX.tap(); stopLoops(); stopRound(); }
+        ACTIVE_GAME = { id, title, arg }; ACTIVE_PATH_NODE = pathNode;
+        document.getElementById('actNav').classList.remove('hidden');
+        document.getElementById('actTitle').textContent = title;
+        ({
+            tamilVowels: initTamilVowels, tamilWords: initTamilWords,
+            abcPhonics: initABCPhonics, enListenTap: initEnListenTap, enCvcSpell: initEnCvcSpell, enTalk: initEnTalk,
+            siVowels: initSiVowels, siNumPic: initSiNumPic, siTalkWords: initSiTalkWords,
+            bubblePop: () => initBubblePop(arg || 'ta'), voiceStudio: () => initVoiceStudio(arg || 'ta'),
+            memoryMatch: initMemoryMatch, mathMagic: initMathMagic, xylophone: initXylophone,
+            tracingBoard: () => initTracingBoard(arg || 'tamil'),
+            storyDirect: () => { ST = { idx:parseInt(arg||'0',10), page:0, mode:'read', qIdx:0 }; renderStorybooks(); }
+        })[id]?.();
+    }
+
+    /* ==========================================================================
+       7. SECTION 1: 🟠 TAMIL GAMES
+       ========================================================================== */
+    const TAMIL_U = [
+        {l:'அ',w:'அணில்',k:'squirrel',en:'Squirrel',si:'ලේනා',siTa:'லேனா'},
+        {l:'ஆ',w:'ஆடு',k:'goat',en:'Goat',si:'එළුවා',siTa:'எளுவா'},
+        {l:'இ',w:'இலை',k:'leaf',en:'Leaf',si:'කොළය',siTa:'கொலய'},
+        {l:'ஈ',w:'தேனீ',k:'bee',en:'Honey Bee',si:'මී මැස්සා',siTa:'மீ மெஸ்ஸா'},
+        {l:'உ',w:'உருளைக்கிழங்கு',k:'potato',en:'Potato',si:'අල',siTa:'அல'},
+        {l:'ஊ',w:'ஊஞ்சல்',k:'swing',en:'Swing',si:'ඔන්චිල්ලාව',siTa:'ஒன்சில்லாவ'},
+        {l:'எ',w:'எலி',k:'mouse',en:'Mouse',si:'මීයා',siTa:'மீயா'},
+        {l:'ஏ',w:'ஏணி',k:'ladder',en:'Ladder',si:'ඉණිමඟ',siTa:'இணிமக'},
+        {l:'ஐ',w:'ஐஸ்கிரீம்',k:'ice_cream',en:'Ice Cream',si:'අයිස් ක්‍රීම්',siTa:'ஐஸ் க்ரீம்'},
+        {l:'ஒ',w:'ஒட்டகம்',k:'camel',en:'Camel',si:'ඔටුවා',siTa:'ஒடுவா'},
+        {l:'ஓ',w:'ஓடம் / கப்பல்',k:'ship',en:'Ship',si:'නැව',siTa:'நெவ'},
+        {l:'ஔ',w:'ஆந்தை',k:'owl',en:'Owl',si:'බකමූණා',siTa:'பகமூணா'}
+    ];
+    let tuM = 'learn', tuI = 0;
+    function initTamilVowels() { tuM = 'learn'; renderTamilVowels(); }
+    function renderTamilVowels() {
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${tuM==='learn'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); tuM='learn'; stopRound(); renderTamilVowels();">📖 கற்றுக்கொள்</button>
+                <button class="btn btn-sm ${tuM==='quiz'?'btn-en':'btn-slate'}" onclick="SFX.tap(); tuM='quiz'; startRound(5,()=>{tuM='quiz';renderTamilVowels();}); renderTamilVowels();">🎯 வினாடி வினா</button>
+            </div>
+        `;
+        if (tuM === 'learn') {
+            const v = TAMIL_U[tuI];
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card">
+                    <div class="flex-c" style="background:var(--c-ta-bg); border-radius:20px; padding:14px; margin-bottom:14px;">
+                        <div style="width:175px;">${PhotoEngine.renderBox(v.k, v.w, { zoom:true, ta:v.w, en:v.en, si:v.si, siTa:v.siTa })}</div>
+                        <div class="center">
+                            <div style="font-size:3.5rem; font-weight:800; color:var(--c-ta-d); line-height:1;">${v.l}</div>
+                            <div style="font-size:1.45rem; font-weight:800;">${v.w}</div>
+                            <div class="font-en" style="font-weight:700; color:var(--c-en);">${v.en}</div>
+                            <button class="btn btn-sm btn-ta" style="margin-top:8px;" onclick="speakTa('${v.l}, ${v.w}')">🔊 தமிழில் கேள்</button>
+                        </div>
+                    </div>
+                    <div class="grid-4">${TAMIL_U.map((x,i) => `<button class="btn ${i===tuI?'btn-ta':'btn-amber'}" style="flex-direction:column; padding:8px;" onclick="SFX.tap(); tuI=${i}; renderTamilVowels(); speakTa('${x.l}, ${x.w}');"><span style="font-size:1.5rem;">${x.l}</span><span style="font-size:0.72rem;">${x.w}</span></button>`).join('')}</div>
+                </div>
+            `;
+        } else {
+            const opts = [...TAMIL_U].sort(() => Math.random()-0.5).slice(0, 4);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            setTimeout(() => speakTa(`${t.l}, ${t.w}`), 200);
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:520px; margin:0 auto;">
+                    <div style="max-width:210px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(t.k, t.w)}</div>
+                    <h3 style="margin:0 0 10px 0;">"${t.w}" — சரியான தமிழ் எழுத்தைத் தொடு!</h3>
+                    <div class="grid-2">${opts.map(o => `<button class="btn btn-lg btn-amber" style="font-size:2rem;" onclick="chkTU(this,'${o.l}','${t.l}')">${o.l}</button>`).join('')}</div>
+                </div>
+            `;
+        }
+    }
+    function chkTU(btn, s, t) {
+        if (s === t) { SFX.correct(); showToast('அருமை! ⭐', true); advanceRound('tamil', renderTamilVowels); }
+        else { SFX.boing(); btn.classList.add('anim-shake'); setTimeout(() => btn.classList.remove('anim-shake'), 380); }
+    }
+
+    // Tamil Words (Age 4: Listen & Tap Photo | Age 6: Word Builder)
+    const TA_WORDS = [
+        {w:'மலர்',p:['ம','ல','ர்'],k:'rose'},{w:'பூனை',p:['பூ','னை'],k:'cat'},
+        {w:'மரம்',p:['ம','ர','ம்'],k:'tree'},{w:'கிளி',p:['கி','ளி'],k:'parrot'},
+        {w:'ஆமை',p:['ஆ','மை'],k:'turtle'},{w:'பழம்',p:['ப','ழ','ம்'],k:'mango'},
+        {w:'யானை',p:['யா','னை'],k:'elephant'},{w:'கப்பல்',p:['க','ப்','ப','ல்'],k:'ship'},
+        {w:'ஆடு',p:['ஆ','டு'],k:'goat'},{w:'குதிரை',p:['கு','தி','ரை'],k:'horse'}
+    ];
+    let TW = { it:null, tiles:[], picked:[] };
+    function initTamilWords() { startRound(5, initTamilWords); nextTW(); }
+    function nextTW() {
+        if (STATE.activeProfile === 'age4') { renderTamilPicQuiz(); return; }
+        TW.it = TA_WORDS[Math.floor(Math.random()*TA_WORDS.length)]; TW.picked = [];
+        TW.tiles = TW.it.p.map((ch,i) => ({ch,i,used:false})).sort(() => Math.random()-0.5);
+        setTimeout(() => speakTa(TW.it.w), 200);
+        renderTWBuilder();
+    }
+    function renderTamilPicQuiz() {
+        const opts = [...TA_WORDS].sort(() => Math.random()-0.5).slice(0, 4);
+        const t = opts[Math.floor(Math.random()*opts.length)];
+        setTimeout(() => speakTa(t.w), 200);
+        document.getElementById('app').innerHTML = `
+            <div class="card center" style="max-width:560px; margin:0 auto;">
+                <h3 style="margin:0 0 6px 0; color:var(--c-ta-d); font-size:1.6rem;">${t.w}</h3>
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakTa('${t.w}')">🔊 மீண்டும் கேள்</button>
+                <div class="grid-2">${opts.map(o => `<div style="cursor:pointer;" onclick="chkTW4(this,'${o.k}','${t.k}','${t.w}')">${PhotoEngine.renderBox(o.k, o.w)}</div>`).join('')}</div>
+            </div>
+        `;
+    }
+    function chkTW4(el, s, t, w) {
+        if (s === t) { SFX.correct(); speakTa(w); showToast(`சூப்பர்! ${w} ⭐`, true); advanceRound('tamil', nextTW); }
+        else { SFX.boing(); el.classList.add('anim-shake'); setTimeout(() => el.classList.remove('anim-shake'), 380); }
+    }
+    function renderTWBuilder() {
+        const it = TW.it;
+        document.getElementById('app').innerHTML = `
+            <div class="card center" style="max-width:540px; margin:0 auto;">
+                <div style="max-width:220px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(it.k, it.w)}</div>
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakTa('${it.w}')">🔊 தமிழில் கேள்</button>
+                <div class="flex-c" style="margin-bottom:14px;">
+                    ${it.p.map((_,i) => `<button class="tile-slot ${TW.picked[i]?'filled':''}" onclick="remTW(${i})">${TW.picked[i]?TW.picked[i].ch:''}</button>`).join('')}
+                </div>
+                <div class="flex-c">${TW.tiles.map((t,i) => `<button class="btn btn-lg ${t.used?'btn-slate':'btn-amber'}" ${t.used?'disabled':''} onclick="pickTW(${i})">${t.ch}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function pickTW(i) {
+        const t = TW.tiles[i]; if (t.used) return; SFX.tap(); t.used = true; TW.picked.push(t); renderTWBuilder();
+        if (TW.picked.length === TW.it.p.length) {
+            const w = TW.picked.map(x=>x.ch).join('');
+            if (w === TW.it.w) { SFX.correct(); speakTa(w); showToast(`அருமை! ${w} ⭐`, true); advanceRound('tamil', nextTW); }
+            else { SFX.boing(); setTimeout(() => { TW.picked=[]; TW.tiles.forEach(x=>x.used=false); renderTWBuilder(); }, 650); }
+        }
+    }
+    function remTW(i) { if (!TW.picked[i]) return; SFX.tap(); TW.picked.splice(i,1)[0].used = false; renderTWBuilder(); }
+
+    /* ==========================================================================
+       8. SECTION 2: 🔵 ENGLISH GAMES (ABC, Listen & Tap, CVC/Spelling/Sentences, Talk)
+       ========================================================================== */
+    const ABC_DATA = [
+        {l:'A',s:'ah',k:'apple',w:'Apple',ta:'ஆப்பிள்',si:'ඇපල්',siTa:'அபல்'},
+        {l:'B',s:'buh',k:'banana',w:'Banana',ta:'வாழைப்பழம்',si:'කෙසෙල්',siTa:'கெஸெல்'},
+        {l:'C',s:'kuh',k:'cat',w:'Cat',ta:'பூனை',si:'පූසා',siTa:'பூசா'},
+        {l:'D',s:'duh',k:'dog',w:'Dog',ta:'நாய்',si:'බල්ලා',siTa:'பல்லா'},
+        {l:'E',s:'eh',k:'elephant',w:'Elephant',ta:'யானை',si:'අලියා',siTa:'அலியா'},
+        {l:'F',s:'fuh',k:'frog',w:'Frog',ta:'தவளை',si:'ගෙම්බා',siTa:'கெம்பா'},
+        {l:'G',s:'guh',k:'giraffe',w:'Giraffe',ta:'ஒட்டகச்சிவிங்கி',si:'ජිරාෆ්',siTa:'ஜிராப்'},
+        {l:'H',s:'huh',k:'horse',w:'Horse',ta:'குதிரை',si:'අශ්වයා',siTa:'அஷ்வயா'},
+        {l:'I',s:'ih',k:'ice_cream',w:'Ice Cream',ta:'ஐஸ்கிரீம்',si:'අයිස් ක්‍රීම්',siTa:'ஐஸ் க்ரீம்'},
+        {l:'K',s:'kuh',k:'kangaroo',w:'Kangaroo',ta:'கங்காரு',si:'කැන්ගරුවා',siTa:'கெங்கருவா'},
+        {l:'L',s:'luh',k:'lion',w:'Lion',ta:'சிங்கம்',si:'සිංහයා',siTa:'சிங்ஹயா'},
+        {l:'M',s:'muh',k:'mango',w:'Mango',ta:'மாம்பழம்',si:'අඹ',siTa:'அம்ப'},
+        {l:'N',s:'nuh',k:'nest',w:'Nest',ta:'பறவைக் கூடு',si:'කූඩුව',siTa:'கூடுவ'},
+        {l:'O',s:'oh',k:'owl',w:'Owl',ta:'ஆந்தை',si:'බකමූණා',siTa:'பகமூணா'},
+        {l:'P',s:'puh',k:'parrot',w:'Parrot',ta:'கிளி',si:'ගිරවා',siTa:'கிரவா'},
+        {l:'R',s:'ruh',k:'rabbit',w:'Rabbit',ta:'முயல்',si:'හාවා',siTa:'ஹாவா'},
+        {l:'S',s:'suh',k:'sun',w:'Sun',ta:'சூரியன்',si:'ඉර',siTa:'இர'},
+        {l:'T',s:'tuh',k:'tiger',w:'Tiger',ta:'புலி',si:'කොටියා',siTa:'கொட்டியா'},
+        {l:'U',s:'uh',k:'umbrella',w:'Umbrella',ta:'குடை',si:'කුඩය',siTa:'குடய'},
+        {l:'V',s:'vuh',k:'violin',w:'Violin',ta:'வயலின்',si:'වයලීනය',siTa:'வயலீனய'},
+        {l:'W',s:'wuh',k:'watermelon',w:'Watermelon',ta:'தர்பூசணி',si:'කොමඩු',siTa:'கொமடு'},
+        {l:'X',s:'ks',k:'xylophone',w:'Xylophone',ta:'சைலோபோன்',si:'සයිලෝෆෝන්',siTa:'ஸைலோபோன்'},
+        {l:'Z',s:'zuh',k:'zebra',w:'Zebra',ta:'வரிக்குதிரை',si:'සීබ්‍රා',siTa:'சீப்ரா'}
+    ];
+    let abcM = 'learn', abcI = 0;
+    function initABCPhonics() { abcM = 'learn'; renderABCPhonics(); }
+    function renderABCPhonics() {
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${abcM==='learn'?'btn-en':'btn-slate'}" onclick="SFX.tap(); abcM='learn'; stopRound(); renderABCPhonics();">📖 Learn</button>
+                <button class="btn btn-sm ${abcM==='quiz'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); abcM='quiz'; startRound(5,()=>{abcM='quiz';renderABCPhonics();}); renderABCPhonics();">🎯 Phonics Quiz</button>
+            </div>
+        `;
+        if (abcM === 'learn') {
+            const d = ABC_DATA[abcI];
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card">
+                    <div class="flex-c" style="background:var(--c-en-bg); border-radius:20px; padding:14px; margin-bottom:14px;">
+                        <div style="width:170px;">${PhotoEngine.renderBox(d.k, d.w, { zoom:true, ta:d.ta, en:d.w, si:d.si, siTa:d.siTa })}</div>
+                        <div class="center">
+                            <div class="font-en" style="font-size:3.2rem; font-weight:800; color:var(--c-en); line-height:1;">${d.l} ${d.l.toLowerCase()}</div>
+                            <div class="font-en" style="font-size:1.5rem; font-weight:800;">${d.w}</div>
+                            ${STATE.tamilHint ? `<div style="font-weight:700; color:#475569;">${d.ta}</div>` : ''}
+                            <button class="btn btn-sm btn-en" style="margin-top:8px;" onclick="speakEn('${d.l}... ${d.s}... ${d.w}')">🔊 Listen</button>
+                        </div>
+                    </div>
+                    <div class="abc-grid">${ABC_DATA.map((x,i) => `<button class="btn btn-sm font-en ${i===abcI?'btn-en':'btn-amber'}" onclick="SFX.tap(); abcI=${i}; renderABCPhonics(); speakEn('${x.l}... ${x.s}... ${x.w}');">${x.l}</button>`).join('')}</div>
+                </div>
+            `;
+        } else {
+            const opts = [...ABC_DATA].sort(() => Math.random()-0.5).slice(0, 4);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            setTimeout(() => speakEn(`Find ${t.l} for ${t.w}`), 200);
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:520px; margin:0 auto;">
+                    <div style="max-width:210px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(t.k, t.w)}</div>
+                    <h3 class="font-en" style="margin:0 0 8px 0;">Which letter is for "${t.w}"?</h3>
+                    <div class="grid-2">${opts.map(o => `<button class="btn btn-lg btn-en font-en" style="font-size:2rem;" onclick="chkABC(this,'${o.l}','${t.l}')">${o.l} ${o.l.toLowerCase()}</button>`).join('')}</div>
+                </div>
+            `;
+        }
+    }
+    function chkABC(btn, s, t) {
+        if (s === t) { SFX.correct(); showToast(`Great! ${t} ⭐`, true); advanceRound('english', renderABCPhonics); }
+        else { SFX.boing(); btn.classList.add('anim-shake'); setTimeout(() => btn.classList.remove('anim-shake'), 380); }
+    }
+
+    // English Listen & Tap (Age 4)
+    let enLT_Cat = 'animals';
+    function initEnListenTap() { startRound(5, initEnListenTap); renderEnListenTap(); }
+    function renderEnListenTap() {
+        const cats = ['animals','birds','fruits','vehicles'];
+        const items = DICT_DATA[enLT_Cat].items;
+        const opts = [...items].sort(() => Math.random()-0.5).slice(0, 4);
+        const t = opts[Math.floor(Math.random()*opts.length)];
+        setTimeout(() => speakEn(t.en), 200);
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">${cats.map(c => `<button class="btn btn-xs ${enLT_Cat===c?'btn-en':'btn-slate'}" onclick="SFX.tap(); enLT_Cat='${c}'; renderEnListenTap();">${DICT_DATA[c].name}</button>`).join('')}</div>
+            <div class="card center" style="max-width:580px; margin:0 auto;">
+                <div class="font-en" style="font-size:1.85rem; font-weight:800; color:var(--c-en);">${t.en}</div>
+                ${STATE.tamilHint ? `<div style="font-weight:800; color:#475569; margin:2px 0 8px 0;">(${t.ta})</div>` : ''}
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakEn('${t.en}')">🔊 Listen Again</button>
+                <div class="grid-2">${opts.map(o => `<div style="cursor:pointer;" onclick="chkEnLT(this,'${o.k}','${t.k}','${t.en}')">${PhotoEngine.renderBox(o.k, o.en)}</div>`).join('')}</div>
+            </div>
+        `;
+    }
+    function chkEnLT(el, s, t, en) {
+        if (s === t) { SFX.correct(); showToast(`Awesome! ${en} ⭐`, true); advanceRound('english', renderEnListenTap); }
+        else { SFX.boing(); el.classList.add('anim-shake'); setTimeout(() => el.classList.remove('anim-shake'), 380); }
+    }
+
+    // Age 6 Combined English Studio: CVC Word Families + Spelling Bee + 10 Daily Sentences
+    const CVC_FAMS = {
+        at:[{w:'CAT',p:['C','A','T'],s:['kuh','ah','tuh'],k:'cat',ta:'பூனை'},{w:'ANT',p:['A','N','T'],s:['ah','nuh','tuh'],k:'ant',ta:'எறும்பு'}],
+        an:[{w:'MAN',p:['M','A','N'],s:['muh','ah','nuh'],k:'house',ta:'வீடு'},{w:'CAR',p:['C','A','R'],s:['kuh','ah','ruh'],k:'car',ta:'கார்'}],
+        ig:[{w:'PIG',p:['P','I','G'],s:['puh','ih','guh'],k:'pig',ta:'பன்றி'}],
+        op:[{w:'DOG',p:['D','O','G'],s:['duh','aw','guh'],k:'dog',ta:'நாய்'},{w:'COW',p:['C','O','W'],s:['kuh','ow','wuh'],k:'cow',ta:'பசு'}],
+        un:[{w:'SUN',p:['S','U','N'],s:['suh','uh','nuh'],k:'sun',ta:'சூரியன்'},{w:'BUS',p:['B','U','S'],s:['buh','uh','suh'],k:'bus',ta:'பேருந்து'}],
+        en:[{w:'OWL',p:['O','W','L'],s:['ow','wuh','luh'],k:'owl',ta:'ஆந்தை'},{w:'BEE',p:['B','E','E'],s:['buh','ee','ee'],k:'bee',ta:'தேனீ'}]
+    };
+    const SB_WORDS = [
+        {w:'CAT',k:'cat',ta:'பூனை'},{w:'DOG',k:'dog',ta:'நாய்'},{w:'SUN',k:'sun',ta:'சூரியன்'},
+        {w:'BUS',k:'bus',ta:'பேருந்து'},{w:'LION',k:'lion',ta:'சிங்கம்'},{w:'TREE',k:'tree',ta:'மரம்'},
+        {w:'DUCK',k:'duck',ta:'வாத்து'},{w:'APPLE',k:'apple',ta:'ஆப்பிள்'},{w:'TIGER',k:'tiger',ta:'புலி'},
+        {w:'TRAIN',k:'train',ta:'ரயில்'},{w:'MANGO',k:'mango',ta:'மாம்பழம்'},{w:'HORSE',k:'horse',ta:'குதிரை'}
+    ];
+    const EN_SENTS = [
+        {k:'apple',en:'I eat a red apple.',ta:'நான் சிவப்பு ஆப்பிள் சாப்பிடுகிறேன்.'},
+        {k:'dog',en:'The dog is very friendly.',ta:'நாய் மிகவும் அன்பானது.'},
+        {k:'sun',en:'The sun is bright today.',ta:'இன்று சூரியன் பிரகாசமாக உள்ளது.'},
+        {k:'bus',en:'We ride the school bus.',ta:'நாம் பள்ளிப் பேருந்தில் செல்கிறோம்.'},
+        {k:'elephant',en:'The elephant is very big.',ta:'யானை மிகவும் பெரியது.'},
+        {k:'cat',en:'The little cat likes milk.',ta:'குட்டிப் பூனைக்குப் பால் பிடிக்கும்.'},
+        {k:'mango',en:'Sweet mangoes grow on trees.',ta:'இனிப்பான மாம்பழங்கள் மரத்தில் வளரும்.'},
+        {k:'rainbow',en:'Look at the colorful rainbow.',ta:'வண்ணமயமான வானவில்லைப் பார்.'},
+        {k:'train',en:'The fast train goes far.',ta:'வேகமான ரயில் தூரமாகச் செல்கிறது.'},
+        {k:'butterfly',en:'A pretty butterfly can fly.',ta:'அழகான பட்டாம்பூச்சி பறக்க முடியும்.'}
+    ];
+    let ECS = { tab:'cvc', fam:'at', cvcI:0, sbIt:null, sbTiles:[], sbPicked:[], snIdx:0, snTiles:[], snPicked:[] };
+    function initEnCvcSpell() { ECS.tab = 'cvc'; renderECS(); }
+    function switchECSTab(t) {
+        SFX.tap(); ECS.tab = t;
+        if (t === 'cvc') { stopRound(); renderECS(); }
+        else if (t === 'spell') { startRound(5, () => switchECSTab('spell')); nextSB(); }
+        else { startRound(5, () => switchECSTab('sent')); setupESN(); }
+    }
+    function ecsBar() {
+        return `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${ECS.tab==='cvc'?'btn-en':'btn-slate'}" onclick="switchECSTab('cvc')">🔤 CVC Phonics</button>
+                <button class="btn btn-xs ${ECS.tab==='spell'?'btn-ta':'btn-slate'}" onclick="switchECSTab('spell')">🐝 Spelling Bee</button>
+                <button class="btn btn-xs ${ECS.tab==='sent'?'btn-si':'btn-slate'}" onclick="switchECSTab('sent')">📝 Sentences (10)</button>
+            </div>
+        `;
+    }
+    function blendCVC(it) {
+        it.p.forEach((_, i) => setTimeout(() => { document.querySelectorAll('.cvc-t').forEach(e=>e.classList.remove('hi')); document.getElementById('ct'+i)?.classList.add('hi'); speakEn(it.s[i]); }, i*480));
+        setTimeout(() => { document.querySelectorAll('.cvc-t').forEach(e=>e.classList.add('hi')); speakEn(it.w); }, 1550);
+    }
+    function renderECS() {
+        const list = CVC_FAMS[ECS.fam], it = list[ECS.cvcI % list.length];
+        document.getElementById('app').innerHTML = ecsBar() + `
+            <div class="mode-bar">${Object.keys(CVC_FAMS).map(k => `<button class="btn btn-xs font-en ${ECS.fam===k?'btn-en':'btn-slate'}" onclick="SFX.tap(); ECS.fam='${k}'; ECS.cvcI=0; renderECS();">-${k}</button>`).join('')}</div>
+            <div class="card center" style="max-width:540px; margin:0 auto;">
+                <div style="max-width:220px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(it.k, it.w)}</div>
+                ${STATE.tamilHint ? `<div style="font-weight:800; color:#64748b;">${it.ta}</div>` : ''}
+                <div class="flex-c" style="margin:12px 0;">
+                    ${it.p.map((ch,i) => `<button id="ct${i}" class="tile-slot filled cvc-t font-en" style="min-width:64px;height:64px;font-size:2rem;" onclick="SFX.tap(); speakEn('${it.s[i]}')">${ch}</button>`).join('+')}
+                </div>
+                <button class="btn btn-en" onclick='blendCVC(${JSON.stringify(it)})'>🔊 Blend & Read!</button>
+                <div class="flex-c" style="margin-top:12px;">${list.map((x,i) => `<button class="btn btn-xs font-en ${i===ECS.cvcI?'btn-en':'btn-amber'}" onclick="SFX.tap(); ECS.cvcI=${i}; renderECS();">${x.w}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function nextSB() {
+        ECS.sbIt = SB_WORDS[Math.floor(Math.random()*SB_WORDS.length)]; ECS.sbPicked = [];
+        ECS.sbTiles = ECS.sbIt.w.split('').map((ch,i) => ({ch,i,used:false})).sort(() => Math.random()-0.5);
+        renderSB(); setTimeout(() => speakEn(ECS.sbIt.w), 200);
+    }
+    function renderSB() {
+        const it = ECS.sbIt;
+        document.getElementById('app').innerHTML = ecsBar() + `
+            <div class="card center" style="max-width:540px; margin:0 auto;">
+                <div style="max-width:220px; margin:0 auto 8px auto;">${PhotoEngine.renderBox(it.k, it.w)}</div>
+                ${STATE.tamilHint ? `<div style="font-weight:800; color:#64748b;">${it.ta}</div>` : ''}
+                <div class="flex-c" style="margin:8px 0 12px 0;">
+                    <button class="btn btn-xs btn-sky" onclick="speakEn('${it.w}')">🔊 Listen</button>
+                    <button class="btn btn-xs btn-amber" onclick="hintSB()">💡 Hint</button>
+                </div>
+                <div class="flex-c" style="margin-bottom:14px;">${it.w.split('').map((_,i) => `<button class="tile-slot font-en ${ECS.sbPicked[i]?'filled':''}" onclick="remSB(${i})">${ECS.sbPicked[i]?ECS.sbPicked[i].ch:''}</button>`).join('')}</div>
+                <div class="flex-c">${ECS.sbTiles.map((t,i) => `<button class="btn btn-lg font-en ${t.used?'btn-slate':'btn-amber'}" ${t.used?'disabled':''} onclick="pickSB(${i})">${t.ch}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function pickSB(i) {
+        const t = ECS.sbTiles[i]; if (t.used) return; SFX.tap(); t.used = true; ECS.sbPicked.push(t); renderSB();
+        if (ECS.sbPicked.length === ECS.sbIt.w.length) {
+            const w = ECS.sbPicked.map(x=>x.ch).join('');
+            if (w === ECS.sbIt.w) { SFX.correct(); speakEn(w); showToast(`Awesome! ${w} ⭐`, true); advanceRound('english', nextSB); }
+            else { SFX.boing(); setTimeout(() => { ECS.sbPicked=[]; ECS.sbTiles.forEach(x=>x.used=false); renderSB(); }, 650); }
+        }
+    }
+    function remSB(i) { if (!ECS.sbPicked[i]) return; SFX.tap(); ECS.sbPicked.splice(i,1)[0].used = false; renderSB(); }
+    function hintSB() { const n = ECS.sbIt.w[ECS.sbPicked.length]; const idx = ECS.sbTiles.findIndex(t => !t.used && t.ch === n); if (idx !== -1) pickSB(idx); }
+
+    function setupESN() {
+        ECS.snIdx = Math.floor(Math.random()*EN_SENTS.length); ECS.snPicked = [];
+        ECS.snTiles = EN_SENTS[ECS.snIdx].en.split(' ').map((w,i) => ({w,i,used:false})).sort(() => Math.random()-0.5);
+        renderESN();
+    }
+    function renderESN() {
+        const s = EN_SENTS[ECS.snIdx];
+        document.getElementById('app').innerHTML = ecsBar() + `
+            <div class="card center" style="max-width:580px; margin:0 auto;">
+                <div style="max-width:230px; margin:0 auto 8px auto;">${PhotoEngine.renderBox(s.k, s.en)}</div>
+                ${STATE.tamilHint ? `<p style="font-weight:800; color:#475569; margin:4px 0 8px 0;">${s.ta}</p>` : ''}
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakEn('${s.en}')">🔊 Read Along</button>
+                <div class="flex-c" style="min-height:58px; background:#f8fafc; border:3px dashed #93c5fd; border-radius:16px; padding:10px; margin-bottom:14px;">
+                    ${ECS.snPicked.length ? ECS.snPicked.map((t,i) => `<button class="word-chip font-en" style="background:#dbeafe;" onclick="remESN(${i})">${t.w}</button>`).join('') : '<span style="color:#94a3b8;font-weight:700;">Tap words in order...</span>'}
+                </div>
+                <div class="flex-c">${ECS.snTiles.map((t,i) => `<button class="word-chip font-en ${t.used?'used':''}" onclick="pickESN(${i})">${t.w}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function pickESN(i) {
+        const t = ECS.snTiles[i]; if (t.used) return; SFX.tap(); t.used = true; ECS.snPicked.push(t); renderESN();
+        const tgt = EN_SENTS[ECS.snIdx].en;
+        if (ECS.snPicked.length === tgt.split(' ').length) {
+            const f = ECS.snPicked.map(x=>x.w).join(' ');
+            if (f === tgt) { SFX.correct(); speakEn(f); showToast('Great sentence! ⭐', true); advanceRound('english', setupESN); }
+            else { SFX.boing(); setTimeout(() => { ECS.snPicked=[]; ECS.snTiles.forEach(x=>x.used=false); renderESN(); }, 700); }
+        }
+    }
+    function remESN(i) { SFX.tap(); ECS.snPicked.splice(i,1)[0].used = false; renderESN(); }
+
+    // English Talk (Greetings, Polite Words, Opposites, Actions + Quiz)
+    const EN_TALK = [
+        {en:'Good Morning!',ta:'காலை வணக்கம்!',sit:'What do you say when you wake up in the morning?'},
+        {en:'Thank you!',ta:'நன்றி!',sit:'What do you say when someone gives you a gift?'},
+        {en:'Please',ta:'தயவுசெய்து',sit:'What polite word do you use when asking for help?'},
+        {en:'Sorry!',ta:'மன்னிக்கவும்!',sit:'What do you say if you make a mistake?'},
+        {en:'Big & Small',ta:'பெரியது & சிறியது',sit:'What is the opposite of Big? (Big & ...)'},
+        {en:'Hot & Cold',ta:'சூடு & குளிர்',sit:'What is the opposite of Hot? (Hot & ...)'},
+        {en:'Happy & Sad',ta:'மகிழ்ச்சி & சோகம்',sit:'What is the opposite of Happy? (Happy & ...)'},
+        {en:'Run & Jump',ta:'ஓடு & குதி',sit:'What do children do in the playground?'}
+    ];
+    let etM = 'learn';
+    function initEnTalk() { etM = 'learn'; renderEnTalk(); }
+    function renderEnTalk() {
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${etM==='learn'?'btn-en':'btn-slate'}" onclick="SFX.tap(); etM='learn'; stopRound(); renderEnTalk();">📖 Learn</button>
+                <button class="btn btn-sm ${etM==='quiz'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); etM='quiz'; startRound(5,()=>{etM='quiz';renderEnTalk();}); renderEnTalk();">🎯 Quiz</button>
+            </div>
+        `;
+        if (etM === 'learn') {
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card"><div class="grid-2">
+                    ${EN_TALK.map(p => `
+                        <div class="card" style="padding:12px; cursor:pointer; background:var(--c-en-bg); border-color:#93c5fd;" onclick="SFX.tap(); speakEn('${p.en}');">
+                            <div class="font-en" style="font-size:1.2rem; font-weight:800; color:var(--c-en);">${p.en} 🔊</div>
+                            ${STATE.tamilHint ? `<div style="font-size:0.84rem; font-weight:700; color:#475569; margin-top:4px;">${p.ta}</div>` : ''}
+                        </div>
+                    `).join('')}
+                </div></div>
+            `;
+        } else {
+            const opts = [...EN_TALK].sort(() => Math.random()-0.5).slice(0, 3);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            setTimeout(() => speakEn(t.sit), 200);
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:560px; margin:0 auto;">
+                    <div class="font-en" style="background:var(--c-en-bg); border-radius:16px; padding:14px; margin-bottom:14px; font-weight:800; font-size:1.05rem; color:var(--c-en-d);">🤔 ${t.sit}</div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        ${opts.map(o => `<button class="btn btn-lg btn-en font-en" onclick="chkET(this,'${esc(o.en)}','${esc(t.en)}')">${o.en}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    }
+    function chkET(btn, s, t) {
+        if (s === t) { SFX.correct(); speakEn(t); showToast(`Great! ${t} ⭐`, true); advanceRound('english', renderEnTalk); }
+        else { SFX.boing(); btn.classList.add('anim-shake'); setTimeout(() => btn.classList.remove('anim-shake'), 380); }
+    }
+
+    /* ==========================================================================
+       9. SECTION 3: 🟢 SINHALA GAMES (Vowels, Numbers & Pics, Phrases/Words/Sentences)
+       ========================================================================== */
+    const SI_VOWELS = [
+        { l:'අ', taS:'அ', w:'අලියා', pron:'அலியா', ta:'யானை', en:'Elephant', k:'elephant' },
+        { l:'ආ', taS:'ஆ', w:'ආප්ප', pron:'ஆப்ப', ta:'ஆப்பம்', en:'Appam', k:'appam' },
+        { l:'ඇ', taS:'அ (ஆப்பிள்)', w:'ඇපල්', pron:'அபல்', ta:'ஆப்பிள்', en:'Apple', k:'apple' },
+        { l:'ඉ', taS:'இ', w:'ඉබ්බා', pron:'இப்பா', ta:'ஆமை', en:'Turtle', k:'turtle' },
+        { l:'උ', taS:'உ', w:'උකුස්සා', pron:'உகுஸ்ஸா', ta:'கழுகு', en:'Eagle', k:'eagle' },
+        { l:'ඌ', taS:'ஊ', w:'ඌරා', pron:'ஊரா', ta:'பன்றி', en:'Pig', k:'pig' },
+        { l:'එ', taS:'எ', w:'එළුවා', pron:'எளுவா', ta:'ஆடு', en:'Goat', k:'goat' },
+        { l:'ඔ', taS:'ஒ', w:'ඔටුවා', pron:'ஒடுவா', ta:'ஒட்டகம்', en:'Camel', k:'camel' },
+        { l:'ඕ', taS:'ஓ', w:'ඕලු මල', pron:'ஓலு மல', ta:'அல்லி', en:'Lotus', k:'lotus' }
+    ];
+    let siVM = 'learn', siVI = 0;
+    function initSiVowels() { siVM = 'learn'; renderSiVowels(); }
+    function renderSiVowels() {
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${siVM==='learn'?'btn-si':'btn-slate'}" onclick="SFX.tap(); siVM='learn'; stopRound(); renderSiVowels();">📖 கற்றுக்கொள்</button>
+                <button class="btn btn-sm ${siVM==='quiz'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); siVM='quiz'; startRound(5,()=>{siVM='quiz';renderSiVowels();}); renderSiVowels();">🎯 விளையாடு (Quiz)</button>
+            </div>
+        `;
+        if (siVM === 'learn') {
+            const v = SI_VOWELS[siVI];
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card">
+                    <div class="flex-c" style="background:var(--c-si-bg); border-radius:20px; padding:14px; margin-bottom:14px;">
+                        <div style="width:175px;">${PhotoEngine.renderBox(v.k, v.en, { zoom:true, ta:v.ta, en:v.en, si:v.w, siTa:v.pron })}</div>
+                        <div class="center">
+                            <div class="font-si" style="font-size:3.5rem; font-weight:800; color:var(--c-si); line-height:1;">${v.l}</div>
+                            <div style="font-size:0.9rem; font-weight:800; color:var(--c-si-d); margin-bottom:4px;">தமிழ் ஒலி: ${v.taS}</div>
+                            <div class="font-si" style="font-size:1.55rem; font-weight:800; color:#1e293b;">${v.w} (${v.pron})</div>
+                            ${STATE.tamilHint ? `<div style="font-weight:800; color:#475569;">${v.ta} • ${v.en}</div>` : ''}
+                            <button class="btn btn-sm btn-si" style="margin-top:8px;" onclick="speakSi('${v.l}, ${v.w}', '${v.taS}, ${v.pron}')">🔊 சிங்களத்தில் கேள்</button>
+                        </div>
+                    </div>
+                    <div class="abc-grid" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr));">
+                        ${SI_VOWELS.map((x,i) => `<button class="btn btn-sm font-si ${i===siVI?'btn-si':'btn-amber'}" style="font-size:1.3rem;" onclick="SFX.tap(); siVI=${i}; renderSiVowels(); speakSi('${x.l}, ${x.w}','${x.taS}, ${x.pron}');">${x.l}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        } else {
+            const opts = [...SI_VOWELS].sort(() => Math.random()-0.5).slice(0, 4);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            setTimeout(() => speakSi(`${t.l}, ${t.w}`, `${t.taS}, ${t.pron}`), 200);
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:520px; margin:0 auto;">
+                    <div style="max-width:210px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(t.k, t.en)}</div>
+                    <h3 style="margin:0 0 4px 0;"><span class="font-si" style="color:var(--c-si);">${t.w}</span> ${STATE.tamilHint?`(${t.pron} — ${t.ta})`:''}</h3>
+                    <p style="margin:0 0 10px 0; font-size:0.84rem; color:#64748b; font-weight:700;">சரியான சிங்கள எழுத்தைத் தொடு!</p>
+                    <div class="grid-2">${opts.map(o => `<button class="btn btn-lg btn-amber font-si" style="font-size:2.1rem;" onclick="chkSiV(this,'${o.l}','${t.l}')">${o.l}</button>`).join('')}</div>
+                </div>
+            `;
+        }
+    }
+    function chkSiV(btn, s, t) {
+        if (s === t) { SFX.correct(); showToast('அருமை! ⭐', true); advanceRound('sinhala', renderSiVowels); }
+        else { SFX.boing(); btn.classList.add('anim-shake'); setTimeout(() => btn.classList.remove('anim-shake'), 380); }
+    }
+
+    // Sinhala Numbers (1-10) & Real-Photo Vocabulary Quiz
+    const SI_NUMS = [
+        {n:1,si:'එක',pron:'எக'},{n:2,si:'දෙක',pron:'தெக'},{n:3,si:'තුන',pron:'துன'},
+        {n:4,si:'හතර',pron:'ஹதர'},{n:5,si:'පහ',pron:'பஹ'},{n:6,si:'හය',pron:'ஹய'},
+        {n:7,si:'හත',pron:'ஹத'},{n:8,si:'අට',pron:'அட'},{n:9,si:'නවය',pron:'நவய'},{n:10,si:'දහය',pron:'தஹய'}
+    ];
+    let siNP = 'nums';
+    function initSiNumPic() { siNP = 'nums'; renderSiNumPic(); }
+    function renderSiNumPic() {
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${siNP==='nums'?'btn-si':'btn-slate'}" onclick="SFX.tap(); siNP='nums'; stopRound(); renderSiNumPic();">🔢 1–10 எண்கள்</button>
+                <button class="btn btn-sm ${siNP==='pic'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); siNP='pic'; startRound(5,()=>{siNP='pic';renderSiNumPic();}); renderSiNumPic();">📸 படம் பார்த்து சிங்களம்</button>
+            </div>
+        `;
+        if (siNP === 'nums') {
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card">
+                    <h3 class="center" style="margin:0 0 12px 0;">எண்ணைத் தொட்டு சிங்களத்தில் கேள்!</h3>
+                    <div class="grid-2">
+                        ${SI_NUMS.map(x => `
+                            <button class="btn btn-emerald" style="justify-content:space-between; padding:12px 16px;" onclick="SFX.tap(); speakSi('${x.si}','${x.pron}'); showToast('${x.n} — ${x.si} (${x.pron})',true);">
+                                <span class="font-en" style="font-size:1.75rem; color:var(--c-si-d);">${x.n}</span>
+                                <span class="font-si" style="font-size:1.3rem;">${x.si}</span>
+                                ${STATE.tamilHint ? `<span style="font-size:0.86rem; color:#475569;">(${x.pron})</span>` : '<span>🔊</span>'}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        } else {
+            const pool = [...DICT_DATA.animals.items, ...DICT_DATA.fruits.items, ...DICT_DATA.vehicles.items];
+            const opts = pool.sort(() => Math.random()-0.5).slice(0, 4);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            setTimeout(() => speakSi(t.si, t.siTa), 200);
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:580px; margin:0 auto;">
+                    <div class="font-si" style="font-size:1.8rem; font-weight:800; color:var(--c-si);">${t.si}</div>
+                    ${STATE.tamilHint ? `<div style="font-weight:800; color:#475569; margin:2px 0 8px 0;">(${t.siTa})</div>` : ''}
+                    <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakSi('${t.si}','${t.siTa}')">🔊 மீண்டும் கேள்</button>
+                    <div class="grid-2">${opts.map(o => `<div style="cursor:pointer;" onclick="chkSiPic(this,'${o.k}','${t.k}','${t.si}','${t.siTa}')">${PhotoEngine.renderBox(o.k, o.en)}</div>`).join('')}</div>
+                </div>
+            `;
+        }
+    }
+    function chkSiPic(el, s, t, si, siTa) {
+        if (s === t) { SFX.correct(); showToast(`அருமை! ${si} (${siTa}) ⭐`, true); advanceRound('sinhala', renderSiNumPic); }
+        else { SFX.boing(); el.classList.add('anim-shake'); setTimeout(() => el.classList.remove('anim-shake'), 380); }
+    }
+
+    // Sinhala Phrases (12) + Situational Quiz + Age 6 Word Builder & Sentence Builder
+    const SI_PHRASES = [
+        {si:'ආයුබෝවන්!',pron:'ஆயுபோவன்!',ta:'வணக்கம்',en:'Hello',sit:'புதிதாக ஒருவரைப் பார்க்கும்போது என்ன சொல்வாய்?'},
+        {si:'ස්තූතියි!',pron:'ஸ்தூதியி!',ta:'நன்றி',en:'Thank you',sit:'உனக்கு ஒருவர் பரிசு தந்தால் என்ன சொல்வாய்?'},
+        {si:'සුබ උදෑසනක්!',pron:'சுப உதேசனக்!',ta:'காலை வணக்கம்',en:'Good morning',sit:'காலையில் எழுந்தவுடன் என்ன சொல்வாய்?'},
+        {si:'සුබ රාත්‍රියක්!',pron:'சுப ராத்ரியக்!',ta:'இரவு வணக்கம்',en:'Good night',sit:'இரவில் தூங்கச் செல்லும்போது என்ன சொல்வாய்?'},
+        {si:'කොහොමද?',pron:'கொஹொமத?',ta:'எப்படி இருக்கிறீர்கள்?',en:'How are you?',sit:'நண்பர் நலமா என்று கேட்க என்ன சொல்வாய்?'},
+        {si:'හොඳයි',pron:'ஹொந்தயி',ta:'நல்லது / நலமாக இருக்கிறேன்',en:'Good / Fine',sit:'"கொஹொமத?" என்று கேட்டால் என்ன பதில் சொல்வாய்?'},
+        {si:'කරුණාකර',pron:'கருணாகர',ta:'தயவுசெய்து',en:'Please',sit:'அன்பாக ஒரு உதவியைக் கேட்கும்போது என்ன சொல்வாய்?'},
+        {si:'සමාවෙන්න',pron:'சமாவென்ன',ta:'மன்னிக்கவும்',en:'Sorry',sit:'தெரியாமல் தவறு செய்துவிட்டால் என்ன சொல்வாய்?'},
+        {si:'මගේ නම...',pron:'மகே நம...',ta:'என் பெயர்...',en:'My name is...',sit:'உன் பெயரைச் சொல்ல எப்படி ஆரம்பிப்பாய்?'},
+        {si:'ඔව්',pron:'ஒவ்',ta:'ஆம்',en:'Yes',sit:'"ஆம்" என்பதைச் சிங்களத்தில் எப்படிச் சொல்வாய்?'},
+        {si:'නැහැ',pron:'நெஹெ',ta:'இல்லை',en:'No',sit:'"இல்லை" என்பதைச் சிங்களத்தில் எப்படிச் சொல்வாய்?'},
+        {si:'ගිහින් එන්නම්',pron:'கிஹின் என்னம்',ta:'போய் வருகிறேன்',en:'Goodbye',sit:'விடைபெற்றுச் செல்லும்போது என்ன சொல்வாய்?'}
+    ];
+    const SI_WORDS = [
+        {w:'මල',parts:['ම','ල'],pron:'மல',ta:'பூ',en:'Flower',k:'rose'},
+        {w:'ගස',parts:['ග','ස'],pron:'கஸ',ta:'மரம்',en:'Tree',k:'tree'},
+        {w:'පූසා',parts:['පූ','සා'],pron:'பூசா',ta:'பூனை',en:'Cat',k:'cat'},
+        {w:'බල්ලා',parts:['බ','ල්','ලා'],pron:'பல்லா',ta:'நாய்',en:'Dog',k:'dog'},
+        {w:'අලියා',parts:['අ','ලි','යා'],pron:'அலியா',ta:'யானை',en:'Elephant',k:'elephant'},
+        {w:'අඹ',parts:['අ','ඹ'],pron:'அம்ப',ta:'மாம்பழம்',en:'Mango',k:'mango'},
+        {w:'ඉර',parts:['ඉ','ර'],pron:'இர',ta:'சூரியன்',en:'Sun',k:'sun'},
+        {w:'සඳ',parts:['ස','ඳ'],pron:'ஸந்த',ta:'நிலா',en:'Moon',k:'moon'}
+    ];
+    const SI_SENTS = [
+        {k:'mango',ta:'நான் மாம்பழம் சாப்பிடுகிறேன்',si:'මම අඹ කනවා',parts:[{s:'මම',p:'மம'},{s:'අඹ',p:'அம்ப'},{s:'කනවා',p:'கனவா'}],pron:'மம அம்ப கனவா'},
+        {k:'cat',ta:'என் பூனை அழகானது',si:'මගේ පූසා ලස්සනයි',parts:[{s:'මගේ',p:'மகே'},{s:'පූසා',p:'பூசா'},{s:'ලස්සනයි',p:'லஸ்ஸனயி'}],pron:'மகே பூசா லஸ்ஸனயி'},
+        {k:'house',ta:'நான் வீட்டுக்குப் போகிறேன்',si:'මම ගෙදර යනවා',parts:[{s:'මම',p:'மம'},{s:'ගෙදර',p:'கெதர'},{s:'යනවා',p:'யனவா'}],pron:'மம கெதர யனவா'}
+    ];
+    let STW = { tab:'learn', wIt:null, wTiles:[], wPicked:[], sIdx:0, sTiles:[], sPicked:[] };
+    function initSiTalkWords() { STW.tab = 'learn'; renderSiTW(); }
+    function switchSiTW(t) {
+        SFX.tap(); STW.tab = t;
+        if (t === 'learn') { stopRound(); renderSiTW(); }
+        else if (t === 'quiz') { startRound(5, () => switchSiTW('quiz')); renderSiTW(); }
+        else if (t === 'word') { startRound(5, () => switchSiTW('word')); nextSWB(); }
+        else { startRound(5, () => switchSiTW('sent')); setupSSN(); }
+    }
+    function siTWBar() {
+        const is6 = STATE.activeProfile === 'age6';
+        return `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${STW.tab==='learn'?'btn-si':'btn-slate'}" onclick="switchSiTW('learn')">📖 12 உரையாடல்கள்</button>
+                <button class="btn btn-xs ${STW.tab==='quiz'?'btn-ta':'btn-slate'}" onclick="switchSiTW('quiz')">🎯 சூழல் கேள்வி</button>
+                ${is6 ? `<button class="btn btn-xs ${STW.tab==='word'?'btn-en':'btn-slate'}" onclick="switchSiTW('word')">🧩 சொல் உருவாக்கம்</button>` : ''}
+                ${is6 ? `<button class="btn btn-xs ${STW.tab==='sent'?'btn-ma':'btn-slate'}" onclick="switchSiTW('sent')">📝 வாக்கியம் அமை</button>` : ''}
+            </div>
+        `;
+    }
+    function renderSiTW() {
+        if (STW.tab === 'learn') {
+            document.getElementById('app').innerHTML = siTWBar() + `
+                <div class="card"><div class="grid-2">
+                    ${SI_PHRASES.map(p => `
+                        <div class="card" style="padding:12px; cursor:pointer; background:var(--c-si-bg); border-color:#6ee7b7;" onclick="SFX.tap(); speakSi('${p.si}','${p.pron}');">
+                            <div style="font-size:0.86rem; font-weight:800; color:var(--c-ta-d);">${p.ta}</div>
+                            <div class="font-en" style="font-size:0.78rem; font-weight:700; color:var(--c-en);">${p.en}</div>
+                            <div class="font-si" style="font-size:1.2rem; font-weight:800; color:var(--c-si-d); margin-top:4px;">${p.si} (${p.pron}) 🔊</div>
+                        </div>
+                    `).join('')}
+                </div></div>
+            `;
+        } else if (STW.tab === 'quiz') {
+            const opts = [...SI_PHRASES].sort(() => Math.random()-0.5).slice(0, 3);
+            const t = opts[Math.floor(Math.random()*opts.length)];
+            document.getElementById('app').innerHTML = siTWBar() + `
+                <div class="card center" style="max-width:560px; margin:0 auto;">
+                    <div style="background:#fef3c7; border-radius:16px; padding:14px; margin-bottom:14px; font-weight:800; font-size:1.05rem; color:#92400e;">🤔 ${t.sit}</div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        ${opts.map(o => `<button class="btn btn-lg btn-si" style="flex-direction:column; gap:2px;" onclick="chkSiP(this,'${esc(o.si)}','${esc(t.si)}','${esc(t.pron)}')"><span class="font-si" style="font-size:1.25rem;">${o.si}</span>${STATE.tamilHint?`<span style="font-size:0.82rem;opacity:0.9;">(${o.pron})</span>`:''}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    }
+    function chkSiP(btn, s, t, pron) {
+        if (s === t) { SFX.correct(); speakSi(t, pron); showToast(`அருமை! ${t} ⭐`, true); advanceRound('sinhala', renderSiTW); }
+        else { SFX.boing(); btn.classList.add('anim-shake'); setTimeout(() => btn.classList.remove('anim-shake'), 380); }
+    }
+    function nextSWB() {
+        STW.wIt = SI_WORDS[Math.floor(Math.random()*SI_WORDS.length)]; STW.wPicked = [];
+        STW.wTiles = STW.wIt.parts.map((ch,i) => ({ch,i,used:false})).sort(() => Math.random()-0.5);
+        renderSWB(); setTimeout(() => speakSi(STW.wIt.w, STW.wIt.pron), 200);
+    }
+    function renderSWB() {
+        const it = STW.wIt;
+        document.getElementById('app').innerHTML = siTWBar() + `
+            <div class="card center" style="max-width:540px; margin:0 auto;">
+                <div style="max-width:220px; margin:0 auto 8px auto;">${PhotoEngine.renderBox(it.k, it.en)}</div>
+                <div style="font-weight:800; color:#475569; margin-bottom:6px;">${it.ta} • ${it.en} ${STATE.tamilHint?`— (${it.pron})`:''}</div>
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakSi('${it.w}','${it.pron}')">🔊 கேள்</button>
+                <div class="flex-c" style="margin-bottom:14px;">${it.parts.map((_,i) => `<button class="tile-slot font-si ${STW.wPicked[i]?'filled':''}" onclick="remSWB(${i})">${STW.wPicked[i]?STW.wPicked[i].ch:''}</button>`).join('')}</div>
+                <div class="flex-c">${STW.wTiles.map((t,i) => `<button class="btn btn-lg font-si ${t.used?'btn-slate':'btn-amber'}" style="font-size:1.5rem;" ${t.used?'disabled':''} onclick="pickSWB(${i})">${t.ch}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function pickSWB(i) {
+        const t = STW.wTiles[i]; if (t.used) return; SFX.tap(); t.used = true; STW.wPicked.push(t); renderSWB();
+        if (STW.wPicked.length === STW.wIt.parts.length) {
+            const w = STW.wPicked.map(x=>x.ch).join('');
+            if (w === STW.wIt.w) { SFX.correct(); speakSi(w, STW.wIt.pron); showToast(`அருமை! ${w} (${STW.wIt.pron}) ⭐`, true); advanceRound('sinhala', nextSWB); }
+            else { SFX.boing(); setTimeout(() => { STW.wPicked=[]; STW.wTiles.forEach(x=>x.used=false); renderSWB(); }, 650); }
+        }
+    }
+    function remSWB(i) { if (!STW.wPicked[i]) return; SFX.tap(); STW.wPicked.splice(i,1)[0].used = false; renderSWB(); }
+
+    function setupSSN() {
+        STW.sIdx = Math.floor(Math.random()*SI_SENTS.length); STW.sPicked = [];
+        STW.sTiles = SI_SENTS[STW.sIdx].parts.map((x,i) => ({...x,i,used:false})).sort(() => Math.random()-0.5);
+        renderSSN();
+    }
+    function renderSSN() {
+        const s = SI_SENTS[STW.sIdx];
+        document.getElementById('app').innerHTML = siTWBar() + `
+            <div class="card center" style="max-width:580px; margin:0 auto;">
+                <div style="max-width:230px; margin:0 auto 8px auto;">${PhotoEngine.renderBox(s.k, s.ta)}</div>
+                <p style="font-weight:800; color:#1e293b; margin:4px 0 8px 0;">${s.ta}</p>
+                <button class="btn btn-xs btn-sky" style="margin-bottom:12px;" onclick="speakSi('${s.si}','${s.pron}')">🔊 சிங்களத்தில் கேள்</button>
+                <div class="flex-c" style="min-height:62px; background:var(--c-si-bg); border:3px dashed #6ee7b7; border-radius:16px; padding:10px; margin-bottom:14px;">
+                    ${STW.sPicked.length ? STW.sPicked.map((t,i) => `<button class="word-chip font-si" style="background:#d1fae5; border-color:#10b981; color:#047857;" onclick="remSSN(${i})"><span>${t.s}</span>${STATE.tamilHint?`<span style="font-size:0.7rem;">(${t.p})</span>`:''}</button>`).join('') : '<span style="color:#94a3b8;font-weight:700;">சிங்கள சொற்களைத் தொடு...</span>'}
+                </div>
+                <div class="flex-c">${STW.sTiles.map((t,i) => `<button class="word-chip font-si ${t.used?'used':''}" onclick="pickSSN(${i})"><span>${t.s}</span>${STATE.tamilHint?`<span style="font-size:0.7rem;color:#64748b;">(${t.p})</span>`:''}</button>`).join('')}</div>
+            </div>
+        `;
+    }
+    function pickSSN(i) {
+        const t = STW.sTiles[i]; if (t.used) return; SFX.tap(); t.used = true; STW.sPicked.push(t); renderSSN();
+        const cur = SI_SENTS[STW.sIdx];
+        if (STW.sPicked.length === cur.parts.length) {
+            const f = STW.sPicked.map(x=>x.s).join(' ');
+            if (f === cur.si) { SFX.correct(); speakSi(cur.si, cur.pron); showToast('அருமையான சிங்கள வாக்கியம்! ⭐', true); advanceRound('sinhala', setupSSN); }
+            else { SFX.boing(); setTimeout(() => { STW.sPicked=[]; STW.sTiles.forEach(x=>x.used=false); renderSSN(); }, 700); }
+        }
+    }
+    function remSSN(i) { SFX.tap(); STW.sPicked.splice(i,1)[0].used = false; renderSSN(); }
+
+    /* ==========================================================================
+       10. TAB 3: STORYBOOKS (STRICT ORDER: 1. தமிழ் -> 2. English -> 3. English -> 4. සිංහල)
+       ========================================================================== */
+    const STORIES = [
+        {
+            lang:'ta', badge:'1. 🟠 தமிழ் கதை', badgeCol:'var(--c-ta)', title:'குட்டிப் பூனையும் பூந்தோட்டமும்', sub:'தமிழ் படக் கதை', k:'kitten',
+            pages: [
+                { k:'kitten', txt:'மணி ஒரு அழகான குட்டிப் பூனை.', ta:'மணி ஒரு அழகான குட்டிப் பூனை.' },
+                { k:'rose', txt:'காலையில் மணி அழகான ரோஜா பூக்களைப் பார்த்தது.', ta:'காலையில் மணி அழகான ரோஜா பூக்களைப் பார்த்தது.' },
+                { k:'sunflower', txt:'சூரியகாந்திப் பூக்கள் வெயிலில் சிரித்தன.', ta:'சூரியகாந்திப் பூக்கள் வெயிலில் சிரித்தன.' },
+                { k:'butterfly', txt:'அங்கே வண்ணப் பட்டாம்பூச்சியுடன் மகிழ்ச்சியாக விளையாடியது!', ta:'அங்கே வண்ணப் பட்டாம்பூச்சியுடன் மகிழ்ச்சியாக விளையாடியது!' }
+            ],
+            quiz: [
+                { q:'குட்டிப் பூனை தோட்டத்தில் எந்தப் பூவைப் பார்த்தது?', opts:[{k:'rose',l:'ரோஜா'},{k:'bus',l:'பேருந்து'}], a:'rose' },
+                { q:'பூனை யாருடன் மகிழ்ச்சியாக விளையாடியது?', opts:[{k:'butterfly',l:'பட்டாம்பூச்சி'},{k:'train',l:'ரயில்'}], a:'butterfly' }
+            ]
+        },
+        {
+            lang:'en', badge:'2. 🔵 English Story', badgeCol:'var(--c-en)', title:'The Happy Little Puppy', sub:'மகிழ்ச்சியான நாய்க்குட்டி', k:'puppy',
+            pages: [
+                { k:'puppy', txt:'Milo is a happy little puppy.', ta:'மைலோ ஒரு மகிழ்ச்சியான குட்டி நாய்.' },
+                { k:'house', txt:'He lives in a cozy little house.', ta:'அவன் ஒரு அழகான வீட்டில் வசிக்கிறான்.' },
+                { k:'tree', txt:'Milo loves to run under the big green tree.', ta:'மைலோ பெரிய பச்சை மரத்தின் கீழ் ஓட விரும்புகிறான்.' },
+                { k:'sun', txt:'He plays happily under the bright sun!', ta:'அவன் பிரகாசமான சூரியனின் கீழ் மகிழ்ச்சியாக விளையாடுகிறான்!' }
+            ],
+            quiz: [
+                { q:'Where does Milo live?', opts:[{k:'house',l:'House'},{k:'ship',l:'Ship'}], a:'house' },
+                { q:'What shines bright in the sky?', opts:[{k:'sun',l:'Sun'},{k:'apple',l:'Apple'}], a:'sun' }
+            ]
+        },
+        {
+            lang:'en', badge:'3. 🔵 English Story', badgeCol:'var(--c-en)', title:'At the Fruit Garden', sub:'பழத்தோட்டத்தில் ஒரு நாள்', k:'mango',
+            pages: [
+                { k:'apple', txt:'Look at the shiny red apples!', ta:'பளபளக்கும் சிவப்பு ஆப்பிள்களைப் பார்!' },
+                { k:'mango', txt:'Sweet yellow mangoes hang on the tree.', ta:'இனிப்பான மஞ்சள் மாம்பழங்கள் மரத்தில் உள்ளன.' },
+                { k:'banana', txt:'Monkeys love to eat yellow bananas.', ta:'குரங்குகள் மஞ்சள் வாழைப்பழங்களை விரும்பிச் சாப்பிடும்.' },
+                { k:'watermelon', txt:'We share a cool juicy watermelon!', ta:'நாம் குளிர்ந்த தர்பூசணியைப் பகிர்ந்து சாப்பிடுகிறோம்!' }
+            ],
+            quiz: [
+                { q:'Which fruit is red?', opts:[{k:'apple',l:'Apple'},{k:'banana',l:'Banana'}], a:'apple' },
+                { q:'Which fruit is sweet and yellow?', opts:[{k:'mango',l:'Mango'},{k:'carrot',l:'Carrot'}], a:'mango' }
+            ]
+        },
+        {
+            lang:'si', badge:'4. 🟢 සිංහල කතාව', badgeCol:'var(--c-si)', title:'මගේ සුරතල් පූසා', sub:'என் செல்லப் பூனை', k:'cat',
+            pages: [
+                { k:'cat', txt:'මගේ පූසා හරිම හුරතල්.', pron:'மகே பூசா ஹரிம ஹுரதல்.', ta:'என் பூனை மிகவும் செல்லமானது.' },
+                { k:'house', txt:'පූසා අපේ ගෙදර ඉන්නවා.', pron:'பூசா அபே கெதர இன்னவா.', ta:'பூனை எங்கள் வீட்டில் இருக்கிறது.' },
+                { k:'fish', txt:'පූසා මාළු කන්න හරිම ආසයි.', pron:'பூசா மாலு கன்ன ஹரிம ஆஸயி.', ta:'பூனை மீன் சாப்பிட மிகவும் விரும்பும்.' },
+                { k:'moon', txt:'රෑට සඳ බලාගෙන පූසා නිදාගන්නවා!', pron:'ரேட ஸந்த பலாகென பூசா நிதாகன்னவா!', ta:'இரவில் நிலாவைப் பார்த்துக்கொண்டு பூனை தூங்கும்!' }
+            ],
+            quiz: [
+                { q:'பூனை எதைச் சாப்பிட மிகவும் விரும்பும்?', opts:[{k:'fish',l:'මාළු (மீன்)'},{k:'apple',l:'ඇපල් (ஆப்பிள்)'}], a:'fish' },
+                { q:'இரவில் வானில் எது தெரியும்?', opts:[{k:'moon',l:'සඳ (நிலா)'},{k:'bus',l:'බස් (பேருந்து)'}], a:'moon' }
+            ]
+        }
+    ];
+    let ST = { idx:0, page:0, mode:'list', qIdx:0 };
+    function initStorybooks() { ST.mode = 'list'; setMascot('1. 🟠 தமிழ் → 2 & 3. 🔵 English → 4. 🟢 சிங்களம் படக் கதைகளை வாசித்து மகிழ்வோமா? 📖'); renderStorybooks(); }
+    function readStoryKaraoke() {
+        const st = STORIES[ST.idx], pg = st.pages[ST.page], words = pg.txt.split(' ');
+        if (st.lang === 'ta') speakTa(pg.txt); else if (st.lang === 'en') speakEn(pg.txt); else speakSi(pg.txt, pg.pron);
+        words.forEach((_, i) => setTimeout(() => { document.querySelectorAll('.story-word').forEach(el => el.classList.remove('speaking')); document.getElementById('sw_' + i)?.classList.add('speaking'); }, i * 380));
+        setTimeout(() => document.querySelectorAll('.story-word').forEach(el => el.classList.remove('speaking')), words.length * 380 + 500);
+    }
+    function tapStoryWord(lang, w, pron) { SFX.tap(); if (lang === 'ta') speakTa(w); else if (lang === 'en') speakEn(w); else speakSi(w, pron); }
+    function renderStorybooks() {
+        if (ST.mode === 'list') {
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <h3 class="center" style="margin:0 0 12px 0;">📖 கதை நேரம் (1. தமிழ் • 2–3. English • 4. සිංහල)</h3>
+                    <div class="grid-2">
+                        ${STORIES.map((s, i) => `
+                            <div class="card" style="padding:10px; cursor:pointer; text-align:center; border-color:${s.badgeCol};" onclick="SFX.tap(); ST={idx:${i},page:0,mode:'read',qIdx:0}; renderStorybooks();">
+                                <span class="lang-dot" style="background:${s.badgeCol}; display:inline-block; margin-bottom:6px;">${s.badge}</span>
+                                ${PhotoEngine.renderBox(s.k, s.title, { shape:'wide', noFrame:true })}
+                                <h4 class="${s.lang==='si'?'font-si':(s.lang==='en'?'font-en':'')}" style="margin:8px 0 2px 0; color:${s.badgeCol};">${s.title}</h4>
+                                <p style="margin:0; font-size:0.78rem; font-weight:700; color:#64748b;">${s.sub}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        } else if (ST.mode === 'read') {
+            const st = STORIES[ST.idx], pg = st.pages[ST.page], words = pg.txt.split(' ');
+            document.getElementById('app').innerHTML = `
+                <div class="card center" style="max-width:640px; margin:0 auto;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <button class="btn btn-xs btn-slate" onclick="ST.mode='list'; renderStorybooks();">📚 கதைகள்</button>
+                        <span class="lang-dot" style="background:${st.badgeCol};">${st.badge} (${ST.page+1}/${st.pages.length})</span>
+                    </div>
+                    <div style="max-width:440px; margin:0 auto 12px auto;">${PhotoEngine.renderBox(pg.k, st.title, { shape:'wide' })}</div>
+                    <div style="margin-bottom:8px;">
+                        ${words.map((w,i) => `<span id="sw_${i}" class="story-word ${st.lang==='si'?'font-si':(st.lang==='en'?'font-en':'')}" onclick="tapStoryWord('${st.lang}','${esc(w)}','${esc(pg.pron||'')}')">${w}</span>`).join('')}
+                    </div>
+                    ${st.lang==='si' && STATE.tamilHint ? `<div style="font-weight:800; color:var(--c-si-d); font-size:0.9rem; margin-bottom:4px;">(${pg.pron})</div>` : ''}
+                    ${st.lang!=='ta' && STATE.tamilHint ? `<p style="font-weight:800; color:#475569; margin:4px 0 12px 0;">${pg.ta}</p>` : ''}
+                    <div class="flex-c">
+                        <button class="btn btn-sm btn-slate" ${ST.page===0?'disabled':''} onclick="SFX.tap(); ST.page--; renderStorybooks();">◀ முன்</button>
+                        <button class="btn ${st.lang==='ta'?'btn-ta':(st.lang==='en'?'btn-en':'btn-si')}" onclick="readStoryKaraoke()">▶️ வாசித்துக் காட்டு</button>
+                        ${ST.page < st.pages.length - 1
+                            ? `<button class="btn btn-sm btn-si" onclick="SFX.tap(); ST.page++; renderStorybooks();">அடுத்து ▶</button>`
+                            : `<button class="btn btn-sm btn-ta" onclick="SFX.tap(); ST.mode='quiz'; ST.qIdx=0; renderStorybooks();">🎯 கதைக் கேள்வி ▶</button>`}
+                    </div>
+                </div>
+            `;
+        } else {
+            const st = STORIES[ST.idx], q = st.quiz[ST.qIdx];
+            document.getElementById('app').innerHTML = `
+                <div class="card center" style="max-width:540px; margin:0 auto;">
+                    <h3 style="margin:6px 0 12px 0;">${q.q}</h3>
+                    <div class="grid-2">${q.opts.map(o => `<div style="cursor:pointer;" onclick="ansStoryQuiz(this,'${o.k}','${q.a}','${st.lang}')">${PhotoEngine.renderBox(o.k, o.l)}<div class="font-si" style="font-weight:800;margin-top:4px;">${o.l}</div></div>`).join('')}</div>
+                </div>
+            `;
+        }
+    }
+    function ansStoryQuiz(el, s, a, lang) {
+        if (s === a) {
+            SFX.correct(); showToast('சூப்பர்! ⭐', true);
+            if (ST.qIdx + 1 < STORIES[ST.idx].quiz.length) { ST.qIdx++; setTimeout(renderStorybooks, 700); }
+            else { ROUND.restartFn = initStorybooks; completeActivityBonus(lang==='ta'?'tamil':(lang==='en'?'english':'sinhala'), 3, 10); }
+        } else { SFX.boing(); el.classList.add('anim-shake'); setTimeout(() => el.classList.remove('anim-shake'), 380); }
+    }
+
+    /* ==========================================================================
+       11. TAB 4: TRILINGUAL REAL-PHOTO PICTURE DICTIONARY (56+ ITEMS)
+       ========================================================================== */
+    const DICT_DATA = {
+        animals: { name:'🦁 விலங்குகள்', items:[
+            {k:'elephant',ta:'யானை',en:'Elephant',si:'අලියා',siTa:'அலியா'},{k:'lion',ta:'சிங்கம்',en:'Lion',si:'සිංහයා',siTa:'சிங்ஹயா'},
+            {k:'tiger',ta:'புலி',en:'Tiger',si:'කොටියා',siTa:'கொட்டியா'},{k:'cat',ta:'பூனை',en:'Cat',si:'පූසා',siTa:'பூசா'},
+            {k:'dog',ta:'நாய்',en:'Dog',si:'බල්ලා',siTa:'பல்லா'},{k:'cow',ta:'பசு',en:'Cow',si:'එළදෙන',siTa:'எலதென'},
+            {k:'goat',ta:'ஆடு',en:'Goat',si:'එළුවා',siTa:'எளுவா'},{k:'rabbit',ta:'முயல்',en:'Rabbit',si:'හාවා',siTa:'ஹாவா'},
+            {k:'monkey',ta:'குரங்கு',en:'Monkey',si:'වඳුරා',siTa:'வந்துரா'},{k:'horse',ta:'குதிரை',en:'Horse',si:'අශ්වයා',siTa:'அஷ்வயா'},
+            {k:'bear',ta:'கரடி',en:'Bear',si:'වලසා',siTa:'வலஸா'},{k:'giraffe',ta:'ஒட்டகச்சிவிங்கி',en:'Giraffe',si:'ජිරාෆ්',siTa:'ஜிராப்'},
+            {k:'zebra',ta:'வரிக்குதிரை',en:'Zebra',si:'සීබ්‍රා',siTa:'சீப்ரா'},{k:'panda',ta:'பாண்டா',en:'Giant Panda',si:'පැන්ඩා',siTa:'பென்டா'},
+            {k:'camel',ta:'ஒட்டகம்',en:'Camel',si:'ඔටුවා',siTa:'ஒடுவா'},{k:'turtle',ta:'ஆமை',en:'Turtle',si:'ඉබ්බා',siTa:'இப்பா'}
+        ]},
+        birds: { name:'🦜 பறவைகள்', items:[
+            {k:'peacock',ta:'மயில்',en:'Peacock',si:'මොනරා',siTa:'மொனரா'},{k:'parrot',ta:'கிளி',en:'Parrot',si:'ගිරවා',siTa:'கிரவா'},
+            {k:'owl',ta:'ஆந்தை',en:'Owl',si:'බකමූණා',siTa:'பகமூணா'},{k:'eagle',ta:'கழுகு',en:'Eagle',si:'උකුස්සා',siTa:'உகுஸ்ஸா'},
+            {k:'duck',ta:'வாத்து',en:'Duck',si:'තාරාවා',siTa:'தாராவா'},{k:'butterfly',ta:'பட்டாம்பூச்சி',en:'Butterfly',si:'සමනලයා',siTa:'சமனலயா'},
+            {k:'bee',ta:'தேனீ',en:'Honey Bee',si:'මී මැස්සා',siTa:'மீ மெஸ்ஸா'},{k:'ant',ta:'எறும்பு',en:'Ant',si:'කුහුඹුවා',siTa:'குஹும்புவா'}
+        ]},
+        fruits: { name:'🍎 பழங்கள்', items:[
+            {k:'apple',ta:'ஆப்பிள்',en:'Apple',si:'ඇපල්',siTa:'அபல்'},{k:'banana',ta:'வாழைப்பழம்',en:'Banana',si:'කෙසෙල්',siTa:'கெஸெல்'},
+            {k:'mango',ta:'மாம்பழம்',en:'Mango',si:'අඹ',siTa:'அம்ப'},{k:'grapes',ta:'திராட்சை',en:'Grapes',si:'මිදි',siTa:'மிதி'},
+            {k:'orange',ta:'ஆரஞ்சு',en:'Orange',si:'දොඩම්',siTa:'தொடம்'},{k:'watermelon',ta:'தர்பூசணி',en:'Watermelon',si:'කොමඩු',siTa:'கொமடு'},
+            {k:'strawberry',ta:'ஸ்ட்ராபெர்ரி',en:'Strawberry',si:'ස්ට්‍රෝබෙරි',siTa:'ஸ்ட்ரோபெரி'},{k:'pineapple',ta:'அன்னாசி',en:'Pineapple',si:'අන්නාසි',siTa:'அன்னாசி'}
+        ]},
+        veggies: { name:'🥕 காய்கறிகள்', items:[
+            {k:'carrot',ta:'கேரட்',en:'Carrot',si:'කැරට්',siTa:'கெரட்'},{k:'tomato',ta:'தக்காளி',en:'Tomato',si:'තක්කාලි',siTa:'தக்காளி'},
+            {k:'potato',ta:'உருளைக்கிழங்கு',en:'Potato',si:'අල',siTa:'அல'},{k:'appam',ta:'ஆப்பம்',en:'Appam',si:'ආප්ප',siTa:'ஆப்ப'},
+            {k:'ice_cream',ta:'ஐஸ்கிரீம்',en:'Ice Cream',si:'අයිස් ක්‍රීම්',siTa:'ஐஸ் க்ரீம்'}
+        ]},
+        vehicles: { name:'🚗 வாகனங்கள்', items:[
+            {k:'car',ta:'கார்',en:'Car',si:'කාරය',siTa:'காரய'},{k:'bus',ta:'பேருந்து',en:'Bus',si:'බස් රථය',siTa:'பஸ் ரதய'},
+            {k:'train',ta:'ரயில்',en:'Train',si:'කෝච්චිය',siTa:'கோச்சிய'},{k:'airplane',ta:'விமானம்',en:'Airplane',si:'ගුවන් යානය',siTa:'குவன் யானய'},
+            {k:'bicycle',ta:'மிதிவண்டி',en:'Bicycle',si:'බයිසිකලය',siTa:'பைசிகலய'},{k:'ship',ta:'கப்பல்',en:'Ship',si:'නැව',siTa:'நெவ'}
+        ]},
+        nature: { name:'🌳 இயற்கை & பொருட்கள்', items:[
+            {k:'sun',ta:'சூரியன்',en:'Sun',si:'ඉර',siTa:'இர'},{k:'moon',ta:'நிலா',en:'Moon',si:'සඳ',siTa:'ஸந்த'},
+            {k:'rainbow',ta:'வானவில்',en:'Rainbow',si:'දේදුන්න',siTa:'தேதுன்ன'},{k:'tree',ta:'மரம்',en:'Tree',si:'ගස',siTa:'கஸ'},
+            {k:'leaf',ta:'இலை',en:'Leaf',si:'කොළය',siTa:'கொலய'},{k:'rose',ta:'ரோஜா',en:'Rose',si:'රෝස මල',siTa:'ரோஸ மல'},
+            {k:'sunflower',ta:'சூரியகாந்தி',en:'Sunflower',si:'සූරියකාන්ත',siTa:'சூரியகாந்த'},{k:'lotus',ta:'தாமரை',en:'Lotus',si:'නෙළුම් මල',siTa:'நெலும் மல'},
+            {k:'house',ta:'வீடு',en:'House',si:'ගෙදර',siTa:'கெதர'},{k:'umbrella',ta:'குடை',en:'Umbrella',si:'කුඩය',siTa:'குடய'},
+            {k:'violin',ta:'வயலின்',en:'Violin',si:'වයලීනය',siTa:'வயலீனய'},{k:'bridge',ta:'பாலம்',en:'Bridge',si:'පාලම',siTa:'பாலம'}
+        ]}
+    };
+    let dictCat = 'all';
+    function initPictureDict() { setMascot('எந்தப் படத்தையும் தொட்டு 1. 🟠 தமிழ் → 2. 🔵 English → 3. 🟢 සිංහල என மூன்று மொழிகளிலும் கேள்! 📚📸'); renderPictureDict(); }
+    function renderPictureDict() {
+        const items = dictCat === 'all' ? Object.values(DICT_DATA).flatMap(c => c.items) : DICT_DATA[dictCat].items;
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${dictCat==='all'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); dictCat='all'; renderPictureDict();">🌟 அனைத்தும் (${Object.values(DICT_DATA).reduce((a,c)=>a+c.items.length,0)})</button>
+                ${Object.keys(DICT_DATA).map(k => `<button class="btn btn-xs ${dictCat===k?'btn-ta':'btn-slate'}" onclick="SFX.tap(); dictCat='${k}'; renderPictureDict();">${DICT_DATA[k].name}</button>`).join('')}
+            </div>
+            <div class="card">
+                <div class="grid-4">
+                    ${items.map(it => `
+                        <div class="card" style="padding:8px; text-align:center;">
+                            ${PhotoEngine.renderBox(it.k, it.ta, { zoom:true, ta:it.ta, en:it.en, si:it.si, siTa:it.siTa, noFrame:true })}
+                            <div style="font-weight:800; font-size:0.9rem; color:var(--c-ta-d); margin-top:6px;">${it.ta}</div>
+                            <div class="font-en" style="font-weight:800; font-size:0.86rem; color:var(--c-en);">${it.en}</div>
+                            <div class="font-si" style="font-weight:800; font-size:0.92rem; color:var(--c-si); margin-bottom:6px;">${it.si} ${STATE.tamilHint?`<span style="font-size:0.72rem;color:#64748b;">(${it.siTa})</span>`:''}</div>
+                            <div class="flex-c" style="gap:4px;">
+                                <button class="btn btn-xs btn-ta" style="padding:2px 7px; min-height:30px;" onclick="speakTa('${it.ta}')">🔊 தமிழ்</button>
+                                <button class="btn btn-xs btn-en font-en" style="padding:2px 7px; min-height:30px;" onclick="speakEn('${it.en}')">🔊 EN</button>
+                                <button class="btn btn-xs btn-si font-si" style="padding:2px 7px; min-height:30px;" onclick="speakSi('${it.si}','${it.siTa}')">🔊 සිං</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    /* ==========================================================================
+       12. SECTION 4 GAMES: BUBBLE POP, SPEAK STUDIO, MEMORY, MATH, XYLOPHONE, TRACING
+       ========================================================================== */
+    const BUB_POOLS = {
+        ta: [{t:'அ',k:'squirrel'},{t:'ஆ',k:'goat'},{t:'இ',k:'leaf'},{t:'ஈ',k:'bee'},{t:'உ',k:'potato'},{t:'எ',k:'mouse'}],
+        en: [{t:'A',k:'apple'},{t:'B',k:'banana'},{t:'C',k:'cat'},{t:'D',k:'dog'},{t:'E',k:'elephant'},{t:'L',k:'lion'}],
+        si: [{t:'අ',k:'elephant',p:'அ'},{t:'ආ',k:'appam',p:'ஆ'},{t:'ඉ',k:'turtle',p:'இ'},{t:'උ',k:'eagle',p:'உ'},{t:'එ',k:'goat',p:'எ'},{t:'ඔ',k:'camel',p:'ஒ'}]
+    };
+    let BUB = { mode:'ta', target:null, score:0, bubbles:[] };
+    function initBubblePop(m) { if (m) BUB.mode = m; BUB.score = 0; BUB.bubbles = []; pickBub(); renderBubUI(); startBubLoop(); }
+    function pickBub() {
+        const pool = BUB_POOLS[BUB.mode]; BUB.target = pool[Math.floor(Math.random()*pool.length)];
+        setTimeout(() => {
+            if (BUB.mode === 'ta') speakTa(BUB.target.t);
+            else if (BUB.mode === 'en') speakEn(`Pop ${BUB.target.t}`);
+            else speakSi(BUB.target.t, BUB.target.p);
+        }, 150);
+    }
+    function renderBubUI() {
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${BUB.mode==='ta'?'btn-ta':'btn-slate'}" onclick="BUB.mode='ta'; initBubblePop('ta');">1. 🟠 தமிழ்</button>
+                <button class="btn btn-xs ${BUB.mode==='en'?'btn-en':'btn-slate'}" onclick="BUB.mode='en'; initBubblePop('en');">2. 🔵 English</button>
+                <button class="btn btn-xs ${BUB.mode==='si'?'btn-si':'btn-slate'}" onclick="BUB.mode='si'; initBubblePop('si');">3. 🟢 සිංහල</button>
+            </div>
+            <div class="card center" style="max-width:680px; margin:0 auto;">
+                <div class="flex-c" style="justify-content:space-between; margin-bottom:10px;">
+                    <div class="flex-c">
+                        <div style="width:62px;">${PhotoEngine.renderBox(BUB.target.k, BUB.target.t, { shape:'square', noFrame:true })}</div>
+                        <div style="text-align:left;">
+                            <div style="font-size:0.75rem; color:#64748b; font-weight:700;">🎯 உடைக்க வேண்டியது:</div>
+                            <div class="font-si font-en" style="font-size:1.65rem; font-weight:800; color:var(--c-ta-d);">${BUB.target.t}</div>
+                        </div>
+                    </div>
+                    <span class="round-pill">🫧 ${BUB.score}/8</span>
+                </div>
+                <div id="bubWrap" class="bubble-wrap"><canvas id="bubbleCanvas"></canvas></div>
+            </div>
+        `;
+        const c = document.getElementById('bubbleCanvas'), w = document.getElementById('bubWrap');
+        c.width = w.clientWidth; c.height = w.clientHeight;
+        const onTap = e => {
+            e.preventDefault(); const r = c.getBoundingClientRect();
+            const x = (e.touches?e.touches[0].clientX:e.clientX)-r.left, y = (e.touches?e.touches[0].clientY:e.clientY)-r.top;
+            for (let i = BUB.bubbles.length - 1; i >= 0; i--) {
+                const b = BUB.bubbles[i];
+                if (Math.hypot(x-b.x, y-b.y) <= b.r + 10) {
+                    if (b.txt === BUB.target.t) {
+                        SFX.pop(); BUB.bubbles.splice(i, 1); BUB.score++;
+                        if (BUB.score >= 8) { stopLoops(); ROUND.restartFn = () => initBubblePop(BUB.mode); completeActivityBonus(BUB.mode==='ta'?'tamil':(BUB.mode==='en'?'english':'sinhala'), 3, 10); }
+                        else { pickBub(); renderBubUI(); }
+                    } else SFX.boing();
+                    break;
+                }
+            }
+        };
+        c.onmousedown = onTap; c.ontouchstart = onTap;
+    }
+    function startBubLoop() {
+        stopLoops();
+        const cols = ['#f97316','#2563eb','#059669','#7c3aed','#ec4899','#eab308'];
+        (function loop(){
+            const c = document.getElementById('bubbleCanvas'); if (!c) return;
+            const pool = BUB_POOLS[BUB.mode], ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+            if (BUB.bubbles.length < 7 && Math.random() < 0.06) {
+                const isT = !BUB.bubbles.some(b => b.txt === BUB.target.t) || Math.random() < 0.35;
+                const txt = isT ? BUB.target.t : pool[Math.floor(Math.random()*pool.length)].t;
+                BUB.bubbles.push({ x:44+Math.random()*(c.width-88), y:c.height+36, r:34, vy:0.9+Math.random()*1.1, txt, col:cols[Math.floor(Math.random()*6)] });
+            }
+            for (let i = BUB.bubbles.length-1; i >= 0; i--) {
+                const b = BUB.bubbles[i]; b.y -= b.vy;
+                if (b.y < -45) { BUB.bubbles.splice(i,1); continue; }
+                ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fillStyle=b.col; ctx.globalAlpha=0.88; ctx.fill();
+                ctx.lineWidth=3; ctx.strokeStyle='#fff'; ctx.stroke(); ctx.globalAlpha=1;
+                ctx.fillStyle='#fff'; ctx.font=`800 24px "Noto Sans Tamil", "Noto Sans Sinhala", Fredoka, sans-serif`;
+                ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(b.txt,b.x,b.y);
+            }
+            BUBBLE_RAF = requestAnimationFrame(loop);
+        })();
+    }
+
+    // Speak & Repeat Studio
+    const VOICE_ITEMS = [
+        {k:'elephant',ta:'யானை',en:'Elephant',si:'අලියා',siTa:'அலியா'},
+        {k:'cat',ta:'பூனை',en:'Cat',si:'පූසා',siTa:'பூசா'},
+        {k:'mango',ta:'மாம்பழம்',en:'Mango',si:'අඹ',siTa:'அம்ப'},
+        {k:'rose',ta:'ரோஜா',en:'Rose',si:'රෝස මල',siTa:'ரோஸ மல'},
+        {k:'sun',ta:'சூரியன்',en:'Sun',si:'ඉර',siTa:'இர'},
+        {k:'house',ta:'வீடு',en:'House',si:'ගෙදර',siTa:'கெதர'}
+    ];
+    let VS = { lang:'ta', idx:0 };
+    function initVoiceStudio(l) { if (l) VS.lang = l; startRound(5, () => initVoiceStudio(VS.lang)); VS.idx = Math.floor(Math.random()*VOICE_ITEMS.length); renderVoiceStudio(); }
+    function renderVoiceStudio() {
+        const w = VOICE_ITEMS[VS.idx % VOICE_ITEMS.length], l = VS.lang;
+        const wordTxt = l==='ta' ? w.ta : (l==='en' ? w.en : `${w.si} (${w.siTa})`);
+        const col = l==='ta' ? 'var(--c-ta-d)' : (l==='en' ? 'var(--c-en)' : 'var(--c-si)');
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">
+                <button class="btn btn-sm ${l==='ta'?'btn-ta':'btn-slate'}" onclick="SFX.tap(); VS.lang='ta'; renderVoiceStudio();">1. 🟠 தமிழ்</button>
+                <button class="btn btn-sm ${l==='en'?'btn-en':'btn-slate'}" onclick="SFX.tap(); VS.lang='en'; renderVoiceStudio();">2. 🔵 English</button>
+                <button class="btn btn-sm ${l==='si'?'btn-si':'btn-slate'}" onclick="SFX.tap(); VS.lang='si'; renderVoiceStudio();">3. 🟢 සිංහල</button>
+            </div>
+            <div class="card center" style="max-width:520px; margin:0 auto;">
+                <div style="max-width:240px; margin:0 auto 10px auto;">${PhotoEngine.renderBox(w.k, w.ta)}</div>
+                <div class="${l==='si'?'font-si':(l==='en'?'font-en':'')}" style="font-size:1.9rem; font-weight:800; color:${col};">${wordTxt}</div>
+                <button class="btn btn-sky" style="margin:10px 0 12px 0;" onclick="SFX.tap(); ${l==='ta'?`speakTa('${w.ta}')`:(l==='en'?`speakEn('${w.en}')`:`speakSi('${w.si}','${w.siTa}')`)}">🔊 கேள் (Listen)</button><br>
+                <button id="micBtn" class="mic-btn" onclick="startVoice('${l}')">🎤</button>
+                <p id="micSt" style="font-weight:800; color:#475569; margin:8px 0 12px 0;">மைக்கைத் தொட்டுச் சத்தமாகச் சொல்!</p>
+                <button class="btn btn-sm btn-emerald" onclick="voiceOK()">✅ சொல்லிவிட்டேன்! ✓</button>
+            </div>
+        `;
+    }
+    function startVoice(l) {
+        SFX.tap(); const btn = document.getElementById('micBtn'), st = document.getElementById('micSt');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { btn.classList.add('listening'); st.textContent = '🎤 கேட்கிறேன்... சத்தமாகச் சொல்!'; setTimeout(() => { btn.classList.remove('listening'); voiceOK(); }, 1800); return; }
+        try {
+            const rec = new SR(); rec.lang = l==='ta'?'ta-IN':(l==='en'?'en-US':'si-LK'); btn.classList.add('listening'); st.textContent = '🎤 இப்போது பேசு!';
+            rec.onresult = e => { btn.classList.remove('listening'); st.textContent = `நீ சொன்னது: "${e.results[0][0].transcript||''}"`; voiceOK(); };
+            rec.onerror = () => { btn.classList.remove('listening'); st.textContent = 'கீழே உள்ள "✅ சொல்லிவிட்டேன்!" பொத்தானைத் தொடு!'; };
+            rec.start();
+        } catch (e) { btn.classList.remove('listening'); }
+    }
+    function voiceOK() { SFX.correct(); showToast('அருமையான உச்சரிப்பு! ⭐', true); VS.idx++; advanceRound(VS.lang==='ta'?'tamil':(VS.lang==='en'?'english':'sinhala'), renderVoiceStudio); }
+
+    // Trilingual Memory Match
+    const MEM_POOL = [
+        {k:'elephant',ta:'யானை',en:'Elephant',si:'අලියා',siTa:'அலியா'},{k:'cat',ta:'பூனை',en:'Cat',si:'පූසා',siTa:'பூசா'},
+        {k:'mango',ta:'மாம்பழம்',en:'Mango',si:'අඹ',siTa:'அம்ப'},{k:'peacock',ta:'மயில்',en:'Peacock',si:'මොනරා',siTa:'மொனரா'},
+        {k:'rose',ta:'ரோஜா',en:'Rose',si:'රෝස මල',siTa:'ரோஸ மல'},{k:'sun',ta:'சூரியன்',en:'Sun',si:'ඉර',siTa:'இர'}
+    ];
+    let MEM = { cards:[], flipped:[], matched:0, pairs:4, lock:false, lang:'ta' };
+    function initMemoryMatch() {
+        MEM.pairs = STATE.activeProfile === 'age4' ? 4 : 6;
+        const deck = [];
+        MEM_POOL.slice(0, MEM.pairs).forEach(d => {
+            deck.push({ id:d.k, type:'photo', ...d, flipped:false, matched:false });
+            deck.push({ id:d.k, type:'text', ...d, flipped:false, matched:false });
+        });
+        MEM.cards = deck.sort(() => Math.random()-0.5); MEM.flipped = []; MEM.matched = 0; MEM.lock = false;
+        renderMem();
+    }
+    function renderMem() {
+        document.getElementById('app').innerHTML = `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${MEM.lang==='ta'?'btn-ta':'btn-slate'}" onclick="MEM.lang='ta'; initMemoryMatch();">1. 🟠 தமிழ்</button>
+                <button class="btn btn-xs ${MEM.lang==='en'?'btn-en':'btn-slate'}" onclick="MEM.lang='en'; initMemoryMatch();">2. 🔵 English</button>
+                <button class="btn btn-xs ${MEM.lang==='si'?'btn-si':'btn-slate'}" onclick="MEM.lang='si'; initMemoryMatch();">3. 🟢 සිංහල</button>
+            </div>
+            <div class="card" style="max-width:600px; margin:0 auto;">
+                <div class="grid-4">
+                    ${MEM.cards.map((c,i) => `
+                        <div class="flip-card ${c.flipped||c.matched?'flipped':''}" onclick="flipMem(${i})">
+                            <div class="flip-inner">
+                                <div class="flip-f">❓</div>
+                                <div class="flip-b ${c.matched?'matched':''}">
+                                    ${c.type==='photo'
+                                        ? PhotoEngine.renderBox(c.k, c.ta, { shape:'square', noFrame:true })
+                                        : (MEM.lang==='si'
+                                            ? `<div class="font-si" style="font-size:1.15rem;font-weight:800;color:var(--c-si);">${c.si}</div>${STATE.tamilHint?`<div style="font-size:0.72rem;font-weight:700;color:#475569;">(${c.siTa})</div>`:''}`
+                                            : `<div class="${MEM.lang==='en'?'font-en':''}" style="font-size:1.05rem;font-weight:800;color:${MEM.lang==='ta'?'var(--c-ta-d)':'var(--c-en)'};">${MEM.lang==='ta'?c.ta:c.en}</div>`)}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    function flipMem(i) {
+        if (MEM.lock) return; const c = MEM.cards[i]; if (c.flipped || c.matched) return;
+        SFX.tap(); c.flipped = true; MEM.flipped.push(i); renderMem();
+        if (MEM.flipped.length === 2) {
+            MEM.lock = true; const [a, b] = MEM.flipped;
+            if (MEM.cards[a].id === MEM.cards[b].id) {
+                MEM.cards[a].matched = MEM.cards[b].matched = true; MEM.matched++; MEM.flipped = []; MEM.lock = false;
+                SFX.correct();
+                if (MEM.lang==='ta') speakTa(MEM.cards[a].ta);
+                else if (MEM.lang==='en') speakEn(MEM.cards[a].en); else speakSi(MEM.cards[a].si, MEM.cards[a].siTa);
+                setTimeout(() => { renderMem(); if (MEM.matched === MEM.pairs) { ROUND.restartFn = initMemoryMatch; completeActivityBonus('math', 3, 10); } }, 350);
+            } else {
+                setTimeout(() => { MEM.cards[a].flipped = MEM.cards[b].flipped = false; MEM.flipped = []; MEM.lock = false; renderMem(); }, 800);
+            }
+        }
+    }
+
+    // Math Magic (Age 4: Trilingual Photo Counting 1-10 | Age 6: +, -, Compare < > =)
+    const TA_NUMS = ['','ஒன்று','இரண்டு','மூன்று','நான்கு','ஐந்து','ஆறு','ஏழு','எட்டு','ஒன்பது','பத்து'];
+    const EN_NUMS = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+    let MM = { mode:'add', cntT:4, cntSet:new Set() };
+    function initMathMagic() { startRound(5, initMathMagic); MM.mode = STATE.activeProfile === 'age4' ? 'count' : 'add'; renderMM(); }
+    function renderMM() {
+        if (MM.mode === 'count') {
+            MM.cntT = Math.floor(Math.random()*9) + 2; MM.cntSet = new Set();
+            const pk = ['apple','strawberry','mango','puppy','butterfly','orange'][Math.floor(Math.random()*6)];
+            const s = new Set([MM.cntT]); while (s.size < 3) s.add(Math.floor(Math.random()*10)+1);
+            document.getElementById('app').innerHTML = `
+                <div class="card center" style="max-width:600px; margin:0 auto;">
+                    <h3 style="margin:0 0 4px 0;">ஒவ்வொரு படத்தையும் தொட்டு எண்ணு!</h3>
+                    <div id="cntRead" style="font-weight:800; color:var(--c-ma); margin-bottom:10px;">0</div>
+                    <div class="flex-c" style="background:var(--c-ma-bg); border:2px solid #c4b5fd; border-radius:18px; padding:12px; margin-bottom:14px;">
+                        ${Array.from({length:MM.cntT}).map((_,i) => `
+                            <div style="width:70px; position:relative; cursor:pointer;" onclick="tapCnt(${i})">
+                                ${PhotoEngine.renderBox(pk, 'item', { shape:'square', noFrame:true })}
+                                <span id="cn${i}" class="hidden font-en" style="position:absolute; top:-6px; right:-6px; background:var(--c-ma); color:#fff; width:24px; height:24px; border-radius:50%; font-size:0.85rem; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #fff;"></span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="grid-3">${Array.from(s).sort(()=>Math.random()-0.5).map(n => `<button class="btn btn-lg btn-ma font-en" style="font-size:2rem;" onclick="chkMM(this,${n},${MM.cntT})">${n}</button>`).join('')}</div>
+                </div>
+            `;
+            return;
+        }
+        const bar = `
+            <div class="mode-bar">
+                <button class="btn btn-xs ${MM.mode==='add'?'btn-ma':'btn-slate'}" onclick="MM.mode='add'; renderMM();">➕ கூட்டல்</button>
+                <button class="btn btn-xs ${MM.mode==='sub'?'btn-rose':'btn-slate'}" onclick="MM.mode='sub'; renderMM();">➖ கழித்தல்</button>
+                <button class="btn btn-xs ${MM.mode==='cmp'?'btn-en':'btn-slate'}" onclick="MM.mode='cmp'; renderMM();">⚖️ ஒப்பிடு (&lt; &gt; =)</button>
+            </div>
+        `;
+        if (MM.mode === 'cmp') {
+            const a = Math.floor(Math.random()*6)+1, b = Math.floor(Math.random()*6)+1;
+            const ans = a > b ? '>' : (a < b ? '<' : '=');
+            const pk = ['apple','mango','strawberry'][Math.floor(Math.random()*3)];
+            document.getElementById('app').innerHTML = bar + `
+                <div class="card center" style="max-width:560px; margin:0 auto;">
+                    <h3 style="margin:0 0 10px 0;">சரியான குறியீட்டைத் தொடு! (&lt; , = , &gt;)</h3>
+                    <div class="flex-c" style="justify-content:space-around; margin-bottom:14px;">
+                        <div style="background:var(--c-ta-bg); padding:10px; border-radius:14px; min-width:120px;">
+                            <div class="flex-c" style="gap:4px;">${Array.from({length:a}).map(()=>`<div style="width:36px;">${PhotoEngine.renderBox(pk,'',{shape:'square',noFrame:true})}</div>`).join('')}</div>
+                            <div class="font-en" style="font-size:1.8rem; font-weight:800; color:var(--c-ta-d);">${a}</div>
+                        </div>
+                        <div class="font-en" style="font-size:2rem; font-weight:800; color:#64748b;">?</div>
+                        <div style="background:var(--c-en-bg); padding:10px; border-radius:14px; min-width:120px;">
+                            <div class="flex-c" style="gap:4px;">${Array.from({length:b}).map(()=>`<div style="width:36px;">${PhotoEngine.renderBox(pk,'',{shape:'square',noFrame:true})}</div>`).join('')}</div>
+                            <div class="font-en" style="font-size:1.8rem; font-weight:800; color:var(--c-en);">${b}</div>
+                        </div>
+                    </div>
+                    <div class="grid-3">${['<','=','>'].map(op => `<button class="btn btn-lg btn-ma font-en" style="font-size:2rem;" onclick="chkMM(this,'${op}','${ans}')">${op}</button>`).join('')}</div>
+                </div>
+            `;
+        } else {
+            const isAdd = MM.mode === 'add';
+            const a = Math.floor(Math.random()*6)+(isAdd?1:4), b = Math.floor(Math.random()*(isAdd?5:a-1))+1, ans = isAdd ? a + b : a - b;
+            const s = new Set([ans]);
