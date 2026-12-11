@@ -1,0 +1,37 @@
+{
+  "id": "/KIDS-BOOK/",
+  "name": "குட்டி விஞ்ஞானி உலகம் — Kids Learning",
+  "short_name": "Kids Learning",
+  "description": "தமிழ், ஆங்கிலம், சிங்களம், எழுத்துப் பயிற்சி, அறிவியல் மற்றும் ஸ்மார்ட் டிக்டேஷன் கல்விச் செயலி",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E0F2FE",
+  "theme_color": "#0284C7",
+  "lang": "ta",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
